@@ -16,6 +16,38 @@ function initTheme() {
   const preferred = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   applyTheme(saved || preferred);
 }
+/* Session Loading Screen */
+function initLoader() {
+  if (sessionStorage.getItem('sbcea_loaded')) return;
+  sessionStorage.setItem('sbcea_loaded', '1');
+
+  const loader = document.createElement('div');
+  loader.className = 'page-loader';
+  loader.innerHTML = `
+    <img src="./assets/logos/IEEE SB CEA Black.png" alt="IEEE SB CEA" class="loader-logo logo-light" />
+    <img src="./assets/logos/IEEE SB CEA WHITE.png" alt="IEEE SB CEA" class="loader-logo logo-dark" />
+    <div class="loader-bar-track"><div class="loader-bar-fill"></div></div>
+    <span class="mono">IEEE SB CEA</span>
+  `;
+  document.body.prepend(loader);
+
+  const dismiss = () => {
+    setTimeout(() => {
+      loader.classList.add('hidden');
+      setTimeout(() => loader.remove(), 380);
+    }, 600);
+  };
+
+  if (document.readyState === 'complete') {
+    dismiss();
+  } else {
+    window.addEventListener('load', dismiss, { once: true });
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  initLoader();
+});
 
 function renderHeader(activePage) {
   const el = document.getElementById('site-header');
