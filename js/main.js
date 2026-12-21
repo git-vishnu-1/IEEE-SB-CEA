@@ -12,6 +12,8 @@ function initLoader() {
   loader.className = 'page-loader';
   loader.innerHTML = `
     <img src="./assets/logos/IEEE SB CEA Black.png" alt="IEEE SB CEA" class="loader-logo logo-light" />
+<img src="./assets/logos/IEEE SB CEA WHITE.png" alt="IEEE SB CEA" class="loader-logo logo-dark" />
+
     <div class="loader-bar-track"><div class="loader-bar-fill"></div></div>
     <span class="mono">IEEE SB CEA</span>
   `;
@@ -30,21 +32,34 @@ function initLoader() {
     window.addEventListener('load', dismiss, { once: true });
   }
 }
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  localStorage.setItem('sbcea_theme', theme);
+  const btn = document.getElementById('theme-toggle');
+  if (btn) btn.textContent = theme === 'dark' ? 'LIGHT' : 'DARK';
+}
 
-document.addEventListener('DOMContentLoaded', () => {
-  initLoader();
-});
+function initTheme() {
+  const saved = localStorage.getItem('sbcea_theme') || 'light';
+  applyTheme(saved);
+}
+
+initTheme();
 
 function renderHeader(activePage) {
   const el = document.getElementById('site-header');
   if (!el) return;
   el.className = 'site-header';
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+
   el.innerHTML = `
     <div class="container header-inner">
       <a href="./index.html" class="brand">
-        <img src="./assets/logos/IEEE SB CEA Black.png" alt="IEEE SB CEA" class="brand-logo" />
+        <img src="./assets/logos/IEEE SB CEA Black.png" alt="IEEE SB CEA" class="brand-logo logo-light" />
+        <img src="./assets/logos/IEEE SB CEA WHITE.png" alt="IEEE SB CEA" class="brand-logo logo-dark" />
         <span>EST. 2000</span>
       </a>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Theme">${isDark ? 'LIGHT' : 'DARK'}</button>
       <button class="nav-toggle" id="nav-toggle" aria-label="Toggle Menu">MENU</button>
       <nav class="nav-links" id="nav-links">
         <a href="./index.html" class="${activePage === 'home' ? 'active' : ''}">Home</a>
@@ -57,10 +72,16 @@ function renderHeader(activePage) {
     </div>
   `;
 
+  document.getElementById('theme-toggle').addEventListener('click', () => {
+    const current = document.documentElement.getAttribute('data-theme');
+    applyTheme(current === 'dark' ? 'light' : 'dark');
+  });
+
   document.getElementById('nav-toggle').addEventListener('click', () => {
     document.getElementById('nav-links').classList.toggle('open');
   });
 }
+
 
 
 
@@ -647,6 +668,7 @@ function initHeroParticles() {
 
   function draw() {
     ctx.clearRect(0, 0, w, h);
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
 
     for (let i = 0; i < particles.length; i++) {
       const p = particles[i];
@@ -665,10 +687,12 @@ function initHeroParticles() {
         p.y += (dym / distM) * 1.2;
       }
 
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(0, 98, 155, 0.35)'; // subtle IEEE blue
-      ctx.fill();
+      ctx.shadowBlur = isDark ? 8 : 0;
+ctx.shadowColor = isDark ? 'rgba(46, 163, 255, 0.8)' : 'transparent';
+ctx.fillStyle = isDark ? 'rgba(46, 163, 255, 0.55)' : 'rgba(0, 98, 155, 0.35)';
+ctx.fill();
+ctx.shadowBlur = 0;
+
 
       // faint connecting lines
       for (let j = i + 1; j < particles.length; j++) {
@@ -678,7 +702,10 @@ function initHeroParticles() {
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(q.x, q.y);
-          ctx.strokeStyle = `rgba(0, 98, 155, ${(1 - dist / 110) * 0.12})`;
+          ctx.strokeStyle = isDark
+  ? `rgba(46, 163, 255, ${(1 - dist / 110) * 0.22})`
+  : `rgba(0, 98, 155, ${(1 - dist / 110) * 0.12})`;
+
           ctx.lineWidth = 1;
           ctx.stroke();
         }

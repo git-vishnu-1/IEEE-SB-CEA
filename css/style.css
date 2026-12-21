@@ -985,3 +985,103 @@ select,
     gap: 16px;
   }
 }
+
+/* Theme Toggle Button */
+.theme-toggle {
+  font-family: var(--mono, monospace);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--ieee-blue);
+  color: var(--ieee-blue);
+}
+
+/* Light / Dark Logo Swap */
+.logo-dark {
+  display: none;
+}
+
+:root[data-theme="dark"] .logo-light {
+  display: none;
+}
+
+:root[data-theme="dark"] .logo-dark {
+  display: block;
+}
+
+/* Dark Mode Palette */
+:root[data-theme="dark"] {
+  --bg: #0b0f14;
+  --surface: #121821;
+  --ink: #eef2f6;
+  --muted: #9aa7b8;
+  --border: #202a36;
+  --border-dark: #2c394a;
+  --ieee-blue: #2ea3ff;
+  --blue-glow: 0 0 14px rgba(46, 163, 255, 0.45), 0 0 28px rgba(46, 163, 255, 0.2);
+  --blue-glow-soft: 0 0 10px rgba(46, 163, 255, 0.28);
+}
+
+/* Blue Accent Glows in Dark Mode */
+:root[data-theme="dark"] .btn-primary {
+  background: var(--ieee-blue);
+  border-color: var(--ieee-blue);
+  color: #07111c;
+  font-weight: 600;
+  box-shadow: var(--blue-glow);
+}
+
+:root[data-theme="dark"] .btn-primary:hover {
+  box-shadow: 0 0 18px rgba(46, 163, 255, 0.7), 0 0 36px rgba(46, 163, 255, 0.35);
+}
+
+:root[data-theme="dark"] .brand span {
+  border-color: var(--ieee-blue);
+  color: var(--ieee-blue);
+  box-shadow: var(--blue-glow-soft);
+}
+
+:root[data-theme="dark"] .nav-links a.active {
+  color: var(--ieee-blue);
+  text-shadow: 0 0 12px rgba(46, 163, 255, 0.6);
+}
+
+:root[data-theme="dark"] .section-head h2 {
+  border-left-color: var(--ieee-blue);
+  text-shadow: 0 0 18px rgba(46, 163, 255, 0.25);
+}
+
+:root[data-theme="dark"] .text-link,
+:root[data-theme="dark"] .card-links span,
+:root[data-theme="dark"] .card-links a {
+  color: var(--ieee-blue);
+  text-shadow: 0 0 10px rgba(46, 163, 255, 0.35);
+}
+
+:root[data-theme="dark"] .loader-bar-fill {
+  background: var(--ieee-blue);
+  box-shadow: var(--blue-glow);
+}
+
+:root[data-theme="dark"] .card:hover,
+:root[data-theme="dark"] .chapter-card:hover {
+  border-color: rgba(46, 163, 255, 0.45);
+  box-shadow: var(--blue-glow-soft);
+}
+
+/* White plate ONLY for logos without a white variant */
+:root[data-theme="dark"] .logo-plate {
+  background: #ffffff;
+  padding: 5px 8px;
+  border-radius: 4px;
+}
