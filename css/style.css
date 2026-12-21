@@ -268,7 +268,7 @@ section {
 
 .about-side-block:first-child {
   border-bottom: 1px solid var(--border-dark);
-  background: var(--accent-amber-bg);
+  background: var(--accent-teal-bg);
 }
 
 .about-side-block:first-child .mono {
@@ -1030,6 +1030,14 @@ select,
   --ieee-blue: #2ea3ff;
   --blue-glow: 0 0 14px rgba(46, 163, 255, 0.45), 0 0 28px rgba(46, 163, 255, 0.2);
   --blue-glow-soft: 0 0 10px rgba(46, 163, 255, 0.28);
+}
+:root[data-theme="dark"] .about-grid > div,
+:root[data-theme="dark"] .about-cell,
+:root[data-theme="dark"] .about-host {
+  background: var(--surface) !important;
+}
+:root[data-theme="dark"] .about-host {
+  background: #1a1712 !important;
 }
 
 /* Blue Accent Glows in Dark Mode */

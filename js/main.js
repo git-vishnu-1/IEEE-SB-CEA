@@ -642,13 +642,13 @@ function initHeroParticles() {
   function resize() {
     w = canvas.width = hero.offsetWidth;
     h = canvas.height = hero.offsetHeight;
-    const count = Math.min(100, Math.floor((w * h) / 8000)); // was 45 and 18000
+    const count = Math.min(100, Math.floor((w * h) / 5000)); // was 45 and 18000
     particles = Array.from({ length: count }, () => ({
       x: Math.random() * w,
       y: Math.random() * h,
       vx: (Math.random() - 0.5) * 0.35,
       vy: (Math.random() - 0.5) * 0.35,
-      r: Math.random() * 1.6 + 1
+      r: Math.random() * 2.2 + 1.5
     }));
   }
 
@@ -666,19 +666,20 @@ function initHeroParticles() {
   window.addEventListener('resize', resize);
   resize();
 
-  function draw() {
+    function draw() {
     ctx.clearRect(0, 0, w, h);
     const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
 
+    // 1. Update positions & reset connection state
     for (let i = 0; i < particles.length; i++) {
       const p = particles[i];
       p.x += p.vx;
       p.y += p.vy;
+      p.connected = false;
 
       if (p.x < 0 || p.x > w) p.vx *= -1;
       if (p.y < 0 || p.y > h) p.vy *= -1;
 
-      // gentle push away from cursor
       const dxm = p.x - mouse.x;
       const dym = p.y - mouse.y;
       const distM = Math.hypot(dxm, dym);
@@ -686,34 +687,49 @@ function initHeroParticles() {
         p.x += (dxm / distM) * 1.2;
         p.y += (dym / distM) * 1.2;
       }
+    }
 
-      ctx.shadowBlur = isDark ? 8 : 0;
-ctx.shadowColor = isDark ? 'rgba(46, 163, 255, 0.8)' : 'transparent';
-ctx.fillStyle = isDark ? 'rgba(46, 163, 255, 0.55)' : 'rgba(0, 98, 155, 0.35)';
-ctx.fill();
-ctx.shadowBlur = 0;
-
-
-      // faint connecting lines
+    // 2. Draw connecting lines first
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
       for (let j = i + 1; j < particles.length; j++) {
         const q = particles[j];
         const dist = Math.hypot(p.x - q.x, p.y - q.y);
-        if (dist < 110) {
+        if (dist < 130) {
+          p.connected = true;
+          q.connected = true;
+
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(q.x, q.y);
           ctx.strokeStyle = isDark
-  ? `rgba(46, 163, 255, ${(1 - dist / 110) * 0.22})`
-  : `rgba(0, 98, 155, ${(1 - dist / 110) * 0.12})`;
-
+            ? `rgba(46, 163, 255, ${(1 - dist / 130) * 0.4})`
+            : `rgba(0, 98, 155, ${(1 - dist / 130) * 0.25})`;
           ctx.lineWidth = 1;
           ctx.stroke();
         }
       }
     }
 
+    // 3. Draw dots on top of the line joints
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      const radius = p.connected ? p.r + 1.2 : p.r;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
+      ctx.shadowBlur = isDark && p.connected ? 12 : 0;
+      ctx.shadowColor = isDark ? 'rgba(46, 163, 255, 0.2)' : 'transparent';
+      ctx.fillStyle = isDark
+        ? (p.connected ? 'rgba(46, 163, 255, 0.2)' : 'rgba(46, 163, 255, 0.2)')
+        : (p.connected ? 'rgba(0, 98, 155, 0.2)' : 'rgba(0, 98, 155, 0.2)');
+      ctx.fill();
+      ctx.shadowBlur = 0;
+    }
+
     requestAnimationFrame(draw);
   }
+
 
   draw();
 }
