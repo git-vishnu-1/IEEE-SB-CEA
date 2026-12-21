@@ -15,6 +15,7 @@
     "gallery": [
       "./assets/events/ai-workshop-1.jpg",
       "./assets/events/ai-workshop-2.jpg"
-    ]
+    ],
+    "highlight": true
   }
 ]

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter — IEEE SB CEA</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <section>
+      <div class="container">
+        <a href="./index.html" class="text-link">← Back to Home</a>
+        <div id="chapter-hero" class="chapter-hero"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <h2>Events</h2>
+          <a id="chapter-all-events" href="./events.html" class="text-link">View in Events →</a>
+        </div>
+        <div id="chapter-events" class="grid-3"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <h2>Achievements</h2>
+        </div>
+        <div id="chapter-achievements" class="grid-3"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="./js/main.js"></script>
+  <script>
+    renderHeader('home');
+    renderFooter();
+    initChapterDetail();
+  </script>
+</body>
+</html>

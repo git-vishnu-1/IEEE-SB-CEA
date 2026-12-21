@@ -10,17 +10,24 @@
   <header id="site-header"></header>
 
   <main>
-    <section class="hero">
-      <div class="container">
-        <span class="mono">College of Engineering Adoor · Region 10 · Kerala Section</span>
-        <h1>Student-led engineering, talks, and workshops since 2000.</h1>
-        <p>The first IEEE Student Branch established in Pathanamthitta district. Active technical societies covering power, computing, robotics, and education.</p>
-        <div class="hero-actions">
-          <a href="./events.html" class="btn btn-primary">View Events</a>
-          <a href="./execom.html" class="btn">Execom 2025-2026</a>
-        </div>
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="mono">College of Engineering Adoor &bull; IEEE Kerala Section &bull; IEEE Asia-Pacific</span>
+      <h1>Student-led engineering, talks, and workshops since 2000.</h1>
+      <p>The first IEEE Student Branch established in Pathanamthitta district. Active technical societies covering power, computing, robotics, and education.</p>
+      <div class="hero-actions">
+        <a href="./events.html" class="btn btn-primary">View Events</a>
+        <a href="./execom.html" class="btn">Execom 2025–2026</a>
       </div>
-    </section>
+    </div>
+
+    <div class="hero-visual">
+      <img src="./assets/logos/IEEE SB CEA Black.png" alt="IEEE SB CEA Logo" />
+    </div>
+  </div>
+</section>
+
 
     <section>
       <div class="container">
@@ -44,7 +51,7 @@
             <p>Formed on 29 February 2000, IEEE Student Branch College of Engineering Adoor started with 25 members and grew into one of the oldest active student branches in IEEE Region 10.</p>
             <div class="stat-row">
               <div><strong>2000</strong><span class="mono">Founded</span></div>
-              <div><strong>8+</strong><span class="mono">Societies</span></div>
+              <div><strong>9</strong><span class="mono">Chapters</span></div>
               <div><strong>1st</strong><span class="mono">In Pathanamthitta</span></div>
             </div>
           </div>
@@ -66,16 +73,19 @@
 
 <section>
   <div class="container">
+    <div class="section-head">
+      <h2>Chapters</h2>
+    </div>
     <div class="chapters-grid">
-      <a href="./events.html?society=PES" class="chapter-card">
+      <a href="./chapter.html?id=PES" class="chapter-card">
         <div class="chapter-logo-box">
-          <img src="./assets/logos/PES.png" alt="IEEE PES" loading="lazy" />
+          <img src="./assets/logos/chapters/PES.png" alt="IEEE PES" loading="lazy" />
         </div>
         <span class="mono">PES</span>
         <h4>Power &amp; Energy Society</h4>
       </a>
 
-  <a href="./events.html?society=CS" class="chapter-card">
+  <a href="./chapter.html?id=CS" class="chapter-card">
     <div class="chapter-logo-box">
       <img src="./assets/logos/chapters/CS.png" alt="IEEE Computer Society" loading="lazy" />
     </div>
@@ -83,7 +93,7 @@
     <h4>Computer Society</h4>
   </a>
 
-  <a href="./events.html?society=RAS" class="chapter-card">
+  <a href="./chapter.html?id=RAS" class="chapter-card">
     <div class="chapter-logo-box">
       <img src="./assets/logos/chapters/RAS.png" alt="IEEE RAS" class="logo-light" loading="lazy" />
     </div>
@@ -91,7 +101,7 @@
     <h4>Robotics &amp; Automation</h4>
   </a>
 
-  <a href="./events.html?society=WIE" class="chapter-card">
+  <a href="./chapter.html?id=WIE" class="chapter-card">
     <div class="chapter-logo-box">
       <img src="./assets/logos/chapters/WIE.png" alt="IEEE WIE" class="logo-light" loading="lazy" />
     </div>
@@ -99,7 +109,7 @@
     <h4>Women in Engineering</h4>
   </a>
 
-  <a href="./events.html?society=SIGHT" class="chapter-card">
+  <a href="./chapter.html?id=SIGHT" class="chapter-card">
     <div class="chapter-logo-box">
       <img src="./assets/logos/chapters/SIGHT CEA.png" alt="IEEE SIGHT" loading="lazy" />
     </div>
@@ -107,7 +117,7 @@
     <h4>Special Interest Group</h4>
   </a>
 
-  <a href="./events.html?society=IAS-IES" class="chapter-card">
+  <a href="./chapter.html?id=IAS-IES" class="chapter-card">
     <div class="chapter-logo-box">
       <img src="./assets/logos/chapters/IAS.png" alt="IEEE IAS-IES" loading="lazy" />
     </div>
@@ -115,7 +125,7 @@
     <h4>Joint Chapter</h4>
   </a>
 
-  <a href="./events.html?society=EdSoc" class="chapter-card">
+  <a href="./chapter.html?id=EdSoc" class="chapter-card">
     <div class="chapter-logo-box">
       <img src="./assets/logos/chapters/EdSoc .png" alt="IEEE Education Society" class="logo-light" loading="lazy" />
     </div>
@@ -123,13 +133,14 @@
     <h4>Education Society</h4>
   </a>
 
-  <a href="./events.html?society=Sensors" class="chapter-card">
+  <a href="./chapter.html?id=Sensors" class="chapter-card">
     <div class="chapter-logo-box">
       <img src="./assets/logos/chapters/Sensors Council.png" alt="IEEE Sensors Council" class="logo-light" loading="lazy" />
     </div>
     <span class="mono">Sensors</span>
     <h4>Sensors Council</h4>
   </a>
+  <div class="chapter-card chapter-placeholder" aria-hidden="true"></div>
 </div>
     </div>
   </div>
@@ -141,7 +152,7 @@
           <h2>Branch Leadership</h2>
           <a href="./execom.html" class="text-link">Full Execom →</a>
         </div>
-        <div id="home-leaders" class="grid-2" style="max-width:680px;"></div>
+        <div id="home-leaders" class="grid-3" style="max-width:680px;"></div>
       </div>
     </section>
   </main>

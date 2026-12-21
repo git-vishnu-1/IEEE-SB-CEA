@@ -1,0 +1,21 @@
+{
+  "magazines": [
+    {
+      "title": "IEEE SB CEA Weekly — Issue #01",
+      "date": "2026-02-10",
+      "cover": "./assets/resources/mag-01.jpg",
+      "summary": "Highlights from the semester kick-off, tech news, and student articles.",
+      "url": "https://drive.google.com/file/d/YOUR_FILE_ID/view"
+    }
+  ],
+  "speakers": [
+    {
+      "name": "Speaker Name",
+      "role": "S8 CSE • IEEE CS Chair",
+      "topic": "Hands-On AI & ML Workshop",
+      "date": "2026-02-14",
+      "photo": "./assets/speakers/speaker-1.jpg",
+      "linkedin": ""
+    }
+  ]
+}

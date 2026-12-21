@@ -126,6 +126,8 @@ section {
   padding: 80px 0 64px;
   background: var(--surface);
   border-bottom: 1px solid var(--border-dark);
+  position: relative;
+  overflow: hidden;
 }
 
 .hero .mono {
@@ -152,6 +154,20 @@ section {
   flex-wrap: wrap;
   gap: 12px;
   margin-top: 28px;
+}
+
+.hero .container{
+  position: relative;
+  z-index: 1;
+}
+
+.hero-canvas{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
 }
 
 .btn {
@@ -646,6 +662,35 @@ html {
     transform: none !important;
   }
 }
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.hero-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-visual img {
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  object-fit: contain;
+}
+
+@media (max-width: 820px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero-visual {
+    display: none; /* avoids pushing the headline down on mobile */
+  }
+}
+
 /* Native cross-document View Transitions (Chrome/Edge/Safari 18+) */
 @view-transition {
   navigation: auto;
@@ -687,59 +732,64 @@ body.page-leaving main {
 
 .chapters-grid {
   display: grid;
-  max-width: 1075px; /* adjust to 800px or 960px to taste */
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 900px;
   margin: 0 auto;
-  grid-template-columns: repeat(4, 1fr);
-  border-top: 1px solid var(--border-dark);
-  border-left: 1px solid var(--border-dark);
+  border: none;
 }
 
 .chapter-card {
-  padding: 24px;
-  border-right: 1px solid var(--border-dark);
-  border-bottom: 1px solid var(--border-dark);
-  background: var(--bg);
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  transition: background 0.15s ease;
+  align-items: center;
+  text-align: center;
+  padding: 24px 16px;
+  border: none;
+  border-radius: var(--radius);
+  transition: background 0.2s ease, transform 0.2s ease;
 }
 
 .chapter-card:hover {
   background: var(--surface);
+  transform: translateY(-2px);
 }
 
 .chapter-logo-box {
-  height: 52px;
   display: flex;
   align-items: center;
-  margin-bottom: 8px;
+  justify-content: center;
+  height: 56px;
+  margin-bottom: 14px;
 }
 
 .chapter-logo-box img {
-  max-height: 44px;
+  max-height: 48px;
+  max-width: 140px;
   width: auto;
   object-fit: contain;
 }
 
-/* Soft light plate so colored/dark chapter logos stay readable in dark mode */
-:root[data-theme="dark"] .chapter-logo-box img {
-  background: #ffffff;
-  padding: 6px 10px;
+.chapter-placeholder {
+  pointer-events: none;
+  visibility: hidden;
 }
 
-.chapter-card h4 {
-  font-size: 1rem;
-  font-weight: 700;
+@media (max-width: 768px) {
+  .chapters-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .chapter-placeholder {
+    display: none;
+  }
 }
 
-@media (max-width: 900px) {
-  .chapters-grid { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 480px) {
+  .chapters-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
-@media (max-width: 560px) {
-  .chapters-grid { grid-template-columns: 1fr; }
-}
 .group-heading {
   display: flex;
   align-items: center;
@@ -780,7 +830,7 @@ body.page-leaving main {
 }
 
 .loader-logo {
-  height: 54px;
+  height: 92px;
   width: auto;
   object-fit: contain;
 }
@@ -893,4 +943,45 @@ select,
 
 @media (max-width: 640px) {
   .event-gallery { grid-template-columns: 1fr; }
+}
+
+.chapter-hero {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  margin-top: 28px;
+  max-width: 820px;
+}
+
+.chapter-hero-logo {
+  flex-shrink: 0;
+  width: 120px;
+  display: flex;
+  justify-content: center;
+}
+
+.chapter-hero-logo img {
+  max-height: 72px;
+  max-width: 120px;
+  width: auto;
+  object-fit: contain;
+}
+
+.chapter-hero h1 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  letter-spacing: -0.02em;
+  margin: 6px 0 10px;
+}
+
+.chapter-hero p {
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+@media (max-width: 640px) {
+  .chapter-hero {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
 }

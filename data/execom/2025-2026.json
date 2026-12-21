@@ -15,7 +15,8 @@
       "members": [
         { "name": "Sidharth M", "role": "Chairperson", "email": "", "linkedin": "", "photo": "" },
         { "name": "D Devika", "role": "Secretary", "email": "", "linkedin": "", "photo": "" },
-        { "name": "Arjun Santhosh", "role": "Vice Chairperson", "email": "", "linkedin": "", "photo": "" },
+        { "name": "Arjun Santhosh", "role": "Vice Chairperson", "email": "", "linkedin": "", "photo": "", "featuredOnHome": true },
+
         { "name": "Gokul S", "role": "Treasurer", "email": "", "linkedin": "", "photo": "" },
         { "name": "Abel Mathew Saji", "role": "MDC", "email": "", "linkedin": "", "photo": "" },
         { "name": "Abhin V Krishna D", "role": "Link Representative", "email": "", "linkedin": "", "photo": "" },

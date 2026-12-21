@@ -51,6 +51,7 @@ function renderHeader(activePage) {
         <a href="./execom.html" class="${activePage === 'execom' ? 'active' : ''}">Execom</a>
         <a href="./events.html" class="${activePage === 'events' ? 'active' : ''}">Events</a>
         <a href="./achievements.html" class="${activePage === 'achievements' ? 'active' : ''}">Achievements</a>
+        <a href="./resources.html" class="${activePage === 'resources' ? 'active' : ''}">Resources</a>
         <a href="${SITE_CONFIG.archiveUrl}" target="_blank" rel="noopener">Archive ↗</a>
       </nav>
     </div>
@@ -465,4 +466,231 @@ function initPageTransitions() {
 
 document.addEventListener('DOMContentLoaded', () => {
   initPageTransitions();
+});
+
+async function initChapterDetail() {
+  const heroEl = document.getElementById('chapter-hero');
+  const eventsEl = document.getElementById('chapter-events');
+  const achEl = document.getElementById('chapter-achievements');
+  const allEventsLink = document.getElementById('chapter-all-events');
+  if (!heroEl) return;
+
+  const id = new URLSearchParams(window.location.search).get('id');
+  const [chapters, events, achievements] = await Promise.all([
+    fetch('./data/chapters.json').then(r => r.json()),
+    fetch('./data/events.json').then(r => r.json()).catch(() => []),
+    fetch('./data/achievements.json').then(r => r.json()).catch(() => [])
+  ]);
+
+  const chapter = chapters.find(c => c.id.toLowerCase() === (id || '').toLowerCase());
+  if (!chapter) {
+    heroEl.innerHTML = `<p class="mono" style="margin-top:24px;">Chapter not found.</p>`;
+    return;
+  }
+
+  document.title = `${chapter.name} — IEEE SB CEA`;
+  if (allEventsLink) allEventsLink.href = `./events.html?society=${encodeURIComponent(chapter.id)}`;
+
+  heroEl.innerHTML = `
+    <div class="chapter-hero-logo">
+      <img src="${chapter.logo}" alt="${chapter.name}" />
+    </div>
+    <div>
+      <span class="mono">${chapter.id}</span>
+      <h1>${chapter.name}</h1>
+      <p>${chapter.description}</p>
+    </div>
+  `;
+
+  const chapterEvents = events.filter(e => (e.society || '').toLowerCase() === chapter.id.toLowerCase());
+  eventsEl.innerHTML = chapterEvents.length
+    ? chapterEvents.map(eventCard).join('')
+    : `<p class="mono" style="grid-column:1 / -1;">No events listed for ${chapter.id} yet.</p>`;
+
+  const chapterAch = achievements.filter(a => (a.society || '').toLowerCase() === chapter.id.toLowerCase());
+  achEl.innerHTML = chapterAch.length
+    ? chapterAch.map(a => `
+        <div class="card">
+          <div class="card-body">
+            <div class="card-meta">
+              <span>${a.society || chapter.id}</span>
+              <span>${a.date || a.year || ''}</span>
+            </div>
+            <h3 class="card-title">${a.title}</h3>
+            <p class="card-desc">${a.description || ''}</p>
+          </div>
+        </div>
+      `).join('')
+    : `<p class="mono" style="grid-column:1 / -1;">No achievements listed for ${chapter.id} yet.</p>`;
+}
+
+async function initResources() {
+  const highlightsEl = document.getElementById('resources-highlights');
+  const magazinesEl = document.getElementById('resources-magazines');
+  const speakersEl = document.getElementById('resources-speakers');
+  if (!highlightsEl) return;
+
+  const [resources, events, achievements] = await Promise.all([
+    fetch('./data/resources.json').then(r => r.json()).catch(() => ({ magazines: [], speakers: [] })),
+    fetch('./data/events.json').then(r => r.json()).catch(() => []),
+    fetch('./data/achievements.json').then(r => r.json()).catch(() => [])
+  ]);
+
+  // 1. Highlights (from events + achievements marked highlight: true)
+  const highlightedEvents = events.filter(e => e.highlight).map(e => ({ ...e, _type: 'event' }));
+  const highlightedAch = achievements.filter(a => a.highlight).map(a => ({ ...a, _type: 'achievement' }));
+  const highlights = [...highlightedEvents, ...highlightedAch].slice(0, 3);
+
+  highlightsEl.innerHTML = highlights.length
+    ? highlights.map(item => item._type === 'event'
+        ? eventCard(item)
+        : `
+          <div class="card">
+            <div class="card-body">
+              <div class="card-meta">
+                <span>${item.society || 'Achievement'}</span>
+                <span>${item.date || item.year || ''}</span>
+              </div>
+              <h3 class="card-title">${item.title}</h3>
+              <p class="card-desc">${item.description || ''}</p>
+            </div>
+          </div>
+        `
+      ).join('')
+    : `<p class="mono" style="grid-column:1 / -1;">No highlights pinned yet.</p>`;
+
+  // 2. Weekly Magazines
+  const mags = resources.magazines || [];
+  magazinesEl.innerHTML = mags.length
+    ? mags.map(m => `
+        <a href="${m.url}" target="_blank" rel="noopener" class="card">
+          <div class="card-media">
+            ${m.cover ? `<img src="${m.cover}" alt="${m.title}" loading="lazy" />` : '<span>MAGAZINE</span>'}
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span>Weekly Magazine</span>
+              <span>${m.date || ''}</span>
+            </div>
+            <h3 class="card-title">${m.title}</h3>
+            <p class="card-desc">${m.summary || ''}</p>
+            <div class="card-links">
+              <span>Read / Download ↗</span>
+            </div>
+          </div>
+        </a>
+      `).join('')
+    : `<p class="mono" style="grid-column:1 / -1;">No magazines published yet.</p>`;
+
+  // 3. Our Speakers
+  const speakers = resources.speakers || [];
+  speakersEl.innerHTML = speakers.length
+    ? speakers.map(s => `
+        <div class="card">
+          <div class="card-media">
+            ${s.photo ? `<img src="${s.photo}" alt="${s.name}" loading="lazy" />` : '<span>SPEAKER</span>'}
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span>${s.role || 'Speaker'}</span>
+              <span>${s.date || ''}</span>
+            </div>
+            <h3 class="card-title">${s.name}</h3>
+            <p class="card-desc">${s.topic || ''}</p>
+            ${s.linkedin ? `<div class="card-links"><a href="${s.linkedin}" target="_blank" rel="noopener">LinkedIn ↗</a></div>` : ''}
+          </div>
+        </div>
+      `).join('')
+    : `<p class="mono" style="grid-column:1 / -1;">No speakers listed yet.</p>`;
+}
+
+function initHeroParticles() {
+  const hero = document.querySelector('.hero');
+  if (!hero) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (window.matchMedia('(pointer: coarse)').matches) return; // skip touch devices
+
+  const canvas = document.createElement('canvas');
+  canvas.className = 'hero-canvas';
+  hero.prepend(canvas);
+  const ctx = canvas.getContext('2d');
+
+  let w, h, particles = [];
+  const mouse = { x: -9999, y: -9999 };
+
+  function resize() {
+    w = canvas.width = hero.offsetWidth;
+    h = canvas.height = hero.offsetHeight;
+    const count = Math.min(100, Math.floor((w * h) / 8000)); // was 45 and 18000
+    particles = Array.from({ length: count }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      vx: (Math.random() - 0.5) * 0.35,
+      vy: (Math.random() - 0.5) * 0.35,
+      r: Math.random() * 1.6 + 1
+    }));
+  }
+
+  hero.addEventListener('mousemove', e => {
+    const rect = hero.getBoundingClientRect();
+    mouse.x = e.clientX - rect.left;
+    mouse.y = e.clientY - rect.top;
+  });
+
+  hero.addEventListener('mouseleave', () => {
+    mouse.x = -9999;
+    mouse.y = -9999;
+  });
+
+  window.addEventListener('resize', resize);
+  resize();
+
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+
+      if (p.x < 0 || p.x > w) p.vx *= -1;
+      if (p.y < 0 || p.y > h) p.vy *= -1;
+
+      // gentle push away from cursor
+      const dxm = p.x - mouse.x;
+      const dym = p.y - mouse.y;
+      const distM = Math.hypot(dxm, dym);
+      if (distM < 110 && distM > 0) {
+        p.x += (dxm / distM) * 1.2;
+        p.y += (dym / distM) * 1.2;
+      }
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(0, 98, 155, 0.35)'; // subtle IEEE blue
+      ctx.fill();
+
+      // faint connecting lines
+      for (let j = i + 1; j < particles.length; j++) {
+        const q = particles[j];
+        const dist = Math.hypot(p.x - q.x, p.y - q.y);
+        if (dist < 110) {
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(q.x, q.y);
+          ctx.strokeStyle = `rgba(0, 98, 155, ${(1 - dist / 110) * 0.12})`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      }
+    }
+
+    requestAnimationFrame(draw);
+  }
+
+  draw();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  initHeroParticles();
 });
