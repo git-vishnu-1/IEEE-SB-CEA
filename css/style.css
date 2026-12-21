@@ -651,65 +651,6 @@ html {
   navigation: auto;
 }
 
-/* Dark mode variables */
-:root[data-theme="dark"] {
-  --bg: #0f1115;
-  --surface: #161b22;
-  --ink: #e8edf2;
-  --muted: #9aa5b1;
-  --border: #2b323c;
-  --border-dark: #4b5563;
-  --ieee-blue: #4aa3df;
-  --ieee-blue-dark: #6cb8eb;
-  --accent-amber: #e6a23c;
-  --accent-amber-bg: #261e12;
-  --accent-teal: #2dd4bf;
-}
-
-/* Ensure dark theme button/header/footer contrast stays crisp */
-:root[data-theme="dark"] .btn-primary {
-  background: #00629B;
-  border-color: #00629B;
-  color: #ffffff;
-}
-
-:root[data-theme="dark"] .btn-primary:hover {
-  background: #0077bd;
-  border-color: #0077bd;
-}
-
-:root[data-theme="dark"] .site-footer {
-  background: #0a0c10;
-  border-top-color: #00629B;
-}
-
-:root[data-theme="dark"] .card:hover {
-  box-shadow: 4px 4px 0 var(--ieee-blue);
-}
-
-:root[data-theme="dark"] #achievements-list .card:hover {
-  box-shadow: 4px 4px 0 var(--accent-amber);
-}
-
-/* Theme toggle button */
-.theme-toggle {
-  background: var(--bg);
-  color: var(--ink);
-  border: 1px solid var(--border-dark);
-  padding: 5px 10px;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-}
-
-.theme-toggle:hover {
-  background: var(--ink);
-  color: var(--bg);
-}
-
 /* Smooth page color transition when toggling theme */
 body {
   transition: background-color 0.2s ease, color 0.2s ease;
@@ -742,19 +683,6 @@ body.page-leaving main {
   width: auto;
   object-fit: contain;
   flex-shrink: 0;
-}
-
-
-.logo-dark {
-  display: none;
-}
-
-:root[data-theme="dark"] .logo-light {
-  display: none;
-}
-
-:root[data-theme="dark"] .logo-dark {
-  display: block;
 }
 
 .chapters-grid {

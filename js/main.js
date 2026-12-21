@@ -3,19 +3,6 @@ const SITE_CONFIG = {
   email: 'admin@ieeesbcea.com',
   address: 'College of Engineering Adoor, Manakala PO, Adoor, Pathanamthitta, Kerala 691551'
 };
-
-function applyTheme(theme) {
-  document.documentElement.setAttribute('data-theme', theme);
-  localStorage.setItem('theme', theme);
-  const btn = document.getElementById('theme-toggle');
-  if (btn) btn.textContent = theme === 'dark' ? 'LIGHT' : 'DARK';
-}
-
-function initTheme() {
-  const saved = localStorage.getItem('theme');
-  const preferred = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  applyTheme(saved || preferred);
-}
 /* Session Loading Screen */
 function initLoader() {
   if (sessionStorage.getItem('sbcea_loaded')) return;
@@ -25,7 +12,6 @@ function initLoader() {
   loader.className = 'page-loader';
   loader.innerHTML = `
     <img src="./assets/logos/IEEE SB CEA Black.png" alt="IEEE SB CEA" class="loader-logo logo-light" />
-    <img src="./assets/logos/IEEE SB CEA WHITE.png" alt="IEEE SB CEA" class="loader-logo logo-dark" />
     <div class="loader-bar-track"><div class="loader-bar-fill"></div></div>
     <span class="mono">IEEE SB CEA</span>
   `;
@@ -56,15 +42,10 @@ function renderHeader(activePage) {
   el.innerHTML = `
     <div class="container header-inner">
       <a href="./index.html" class="brand">
-  <img src="./assets/logos/IEEE SB CEA Black.png" alt="IEEE SB CEA" class="brand-logo logo-light" />
-  <img src="./assets/logos/IEEE SB CEA WHITE.png" alt="IEEE SB CEA" class="brand-logo logo-dark" />
-  <span>EST. 2000</span>
-</a>
-
-      <div style="display:flex; align-items:center; gap:10px;">
-        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">DARK</button>
-        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle Menu">MENU</button>
-      </div>
+        <img src="./assets/logos/IEEE SB CEA Black.png" alt="IEEE SB CEA" class="brand-logo" />
+        <span>EST. 2000</span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle Menu">MENU</button>
       <nav class="nav-links" id="nav-links">
         <a href="./index.html" class="${activePage === 'home' ? 'active' : ''}">Home</a>
         <a href="./execom.html" class="${activePage === 'execom' ? 'active' : ''}">Execom</a>
@@ -78,14 +59,8 @@ function renderHeader(activePage) {
   document.getElementById('nav-toggle').addEventListener('click', () => {
     document.getElementById('nav-links').classList.toggle('open');
   });
-
-  document.getElementById('theme-toggle').addEventListener('click', () => {
-    const current = document.documentElement.getAttribute('data-theme') || 'light';
-    applyTheme(current === 'dark' ? 'light' : 'dark');
-  });
-
-  initTheme();
 }
+
 
 
 function renderFooter() {
