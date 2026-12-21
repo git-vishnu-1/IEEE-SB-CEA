@@ -1,11 +1,20 @@
 [
   {
+    "id": "ai-workshop-2026",
+    "title": "Hands-On AI & ML Workshop",
+    "date": "2026-02-14",
     "term": "2025-2026",
-    "title": "Sample Workshop Title",
-    "date": "2026-01-15",
     "society": "CS",
-    "summary": "Short 1–2 line summary of what participants learned or built.",
-    "image": "",
-    "link": ""
+    "venue": "Seminar Hall, CEA",
+    "image": "./assets/events/ai-workshop-cover.jpg",
+    "summary": "A one-day practical session introducing students to neural networks and model deployment.",
+    "description": [
+      "The IEEE Computer Society SBC CEA organized a one-day hands-on workshop on Artificial Intelligence and Machine Learning for undergraduate students.",
+      "Participants built and evaluated their first classification models using Python and scikit-learn, followed by a Q&A on real-world deployment workflows."
+    ],
+    "gallery": [
+      "./assets/events/ai-workshop-1.jpg",
+      "./assets/events/ai-workshop-2.jpg"
+    ]
   }
 ]

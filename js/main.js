@@ -125,22 +125,27 @@ function memberCard(m) {
   `;
 }
 
-function eventCard(ev) {
+function eventCard(e) {
   return `
-    <article class="card">
-      ${mediaTag(ev.image, ev.title, false)}
+    <a href="./event.html?id=${encodeURIComponent(e.id)}" class="card event-card-link">
+      <div class="card-media">
+        ${e.image ? `<img src="${e.image}" alt="${e.title}" loading="lazy" />` : '<span>NO IMAGE</span>'}
+      </div>
       <div class="card-body">
         <div class="card-meta">
-          <span>${ev.society}</span>
-          <span>${ev.date}</span>
+          <span>${e.society || 'IEEE SB'}</span>
+          <span>${e.date || ''}</span>
         </div>
-        <h3 class="card-title">${ev.title}</h3>
-        <p class="card-desc">${ev.summary}</p>
-        ${ev.link ? `<div class="card-links"><a href="${ev.link}" target="_blank" rel="noopener">Details ↗</a></div>` : ''}
+        <h3 class="card-title">${e.title}</h3>
+        <p class="card-desc">${e.summary || ''}</p>
+        <div class="card-links">
+          <span>Read details →</span>
+        </div>
       </div>
-    </article>
+    </a>
   `;
 }
+
 
 function achievementCard(item) {
   return `
@@ -257,6 +262,65 @@ async function initEvents() {
   });
 
   render();
+}
+
+async function initEventDetail() {
+  const container = document.getElementById('event-detail');
+  if (!container) return;
+
+  const id = new URLSearchParams(window.location.search).get('id');
+  const events = await fetch('./data/events.json').then(r => r.json());
+  const ev = events.find(e => e.id === id);
+
+  if (!ev) {
+    container.innerHTML = `<p class="mono" style="margin-top:24px;">Event not found.</p>`;
+    return;
+  }
+
+  document.title = `${ev.title} — IEEE SB CEA`;
+
+  const paragraphs = Array.isArray(ev.description)
+    ? ev.description.map(p => `<p>${p}</p>`).join('')
+    : `<p>${ev.description || ev.summary || ''}</p>`;
+
+  const galleryHtml = ev.gallery && ev.gallery.length
+    ? `
+      <div class="event-gallery-wrap">
+        <h2 class="group-heading">Event Gallery</h2>
+        <div class="event-gallery">
+          ${ev.gallery.map(src => `
+            <a href="${src}" target="_blank" rel="noopener" class="gallery-item">
+              <img src="${src}" alt="${ev.title}" loading="lazy" />
+            </a>
+          `).join('')}
+        </div>
+      </div>
+    `
+    : '';
+
+  container.innerHTML = `
+    <div class="event-detail-head">
+      <div class="card-meta" style="justify-content:flex-start; gap:16px;">
+        <span>${ev.society || 'IEEE SB CEA'}</span>
+        <span>${ev.date || ''}</span>
+        ${ev.venue ? `<span>${ev.venue}</span>` : ''}
+      </div>
+      <h1>${ev.title}</h1>
+      ${ev.summary ? `<p class="event-lead">${ev.summary}</p>` : ''}
+    </div>
+
+    ${ev.image ? `
+      <div class="event-cover">
+        <img src="${ev.image}" alt="${ev.title}" />
+      </div>
+    ` : ''}
+
+    <div class="event-content">
+      ${paragraphs}
+    </div>
+
+    ${galleryHtml}
+  `;
 }
 
 
