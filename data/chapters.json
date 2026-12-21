@@ -2,49 +2,49 @@
   {
     "id": "PES",
     "name": "Power & Energy Society",
-    "logo": "./assets/logos/PES.png",
+    "logo": "./assets/logos/chapters/PES.png",
     "description": "Focuses on electric power, renewable energy systems, smart grids, and sustainable power engineering through technical talks and industrial sessions."
   },
   {
     "id": "CS",
     "name": "Computer Society",
-    "logo": "./assets/logos/CS.png",
+    "logo": "./assets/logos/chapters/CS.png",
     "description": "Advances computing, software development, AI, and cybersecurity through hands-on workshops, coding competitions, and peer-led bootcamps."
   },
   {
     "id": "RAS",
     "name": "Robotics & Automation Society",
-    "logo": "./assets/logos/RAS.png",
+    "logo": "./assets/logos/chapters/RAS.png",
     "description": "Explores robotics, embedded systems, control theory, and autonomous hardware builds through lab sessions and project showcases."
   },
   {
     "id": "WIE",
     "name": "Women in Engineering",
-    "logo": "./assets/logos/WIE.png",
+    "logo": "./assets/logos/chapters/WIE.png",
     "description": "Dedicated to promoting women engineers and scientists, inspiring young minds to pursue technical careers through mentorship and leadership programs."
   },
   {
     "id": "SIGHT",
     "name": "Special Interest Group on Humanitarian Technology",
-    "logo": "./assets/logos/SIGHT CEA.png",
+    "logo": "./assets/logos/chapters/SIGHT CEA.png",
     "description": "Applies engineering and technology to solve local community challenges and build sustainable humanitarian projects."
   },
   {
     "id": "IAS-IES",
     "name": "IAS–IES Joint Chapter",
-    "logo": "./assets/logos/IAS.png",
+    "logo": "./assets/logos/chapters/IAS.png",
     "description": "Bridges industrial applications and industrial electronics, covering automation, power electronics, and real-world manufacturing systems."
   },
   {
     "id": "EdSoc",
     "name": "Education Society",
-    "logo": "./assets/logos/EdSoc .png",
+    "logo": "./assets/logos/chapters/EdSoc .png",
     "description": "Promotes effective engineering education, technical pedagogy, and skill-building initiatives for students and educators."
   },
   {
     "id": "Sensors",
     "name": "Sensors Council",
-    "logo": "./assets/logos/Sensors Council.png",
+    "logo": "./assets/logos/chapters/Sensors Council.png",
     "description": "Covers sensor technologies, IoT instrumentation, signal acquisition, and hardware-software integration."
   }
 ]
