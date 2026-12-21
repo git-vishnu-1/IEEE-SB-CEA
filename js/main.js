@@ -60,7 +60,12 @@ function renderHeader(activePage) {
         <span>EST. 2000</span>
       </a>
       <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Theme">${isDark ? 'LIGHT' : 'DARK'}</button>
-      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle Menu">MENU</button>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle Menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
       <nav class="nav-links" id="nav-links">
         <a href="./index.html" class="${activePage === 'home' ? 'active' : ''}">Home</a>
         <a href="./execom.html" class="${activePage === 'execom' ? 'active' : ''}">Execom</a>
@@ -77,9 +82,15 @@ function renderHeader(activePage) {
     applyTheme(current === 'dark' ? 'light' : 'dark');
   });
 
-  document.getElementById('nav-toggle').addEventListener('click', () => {
-    document.getElementById('nav-links').classList.toggle('open');
+    const navToggle = document.getElementById('nav-toggle');
+  const navLinks = document.getElementById('nav-links');
+
+  navToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    navToggle.classList.toggle('open', isOpen);
+    navToggle.setAttribute('aria-expanded', isOpen);
   });
+
 }
 
 
