@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Events — IEEE SB CEA</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <section style="border-bottom:none;">
+      <div class="container">
+        <div class="controls-bar">
+  <div>
+    <span class="mono" id="events-subtitle">Workshops, Talks &amp; Competitions</span>
+    <h1 id="events-heading" style="font-size:2rem; letter-spacing:-0.02em; margin-top:4px;">Events</h1>
+  </div>
+  <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+    <div>
+      <label for="events-society" class="mono" style="margin-right:6px;">Chapter</label>
+      <select id="events-society"></select>
+    </div>
+    <div>
+      <label for="events-term" class="mono" style="margin-right:6px;">Term</label>
+      <select id="events-term"></select>
+    </div>
+  </div>
+</div>
+
+        <div id="events-list" class="grid-3"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="./js/main.js"></script>
+  <script>
+    renderHeader('events');
+    renderFooter();
+    initEvents();
+  </script>
+</body>
+</html>

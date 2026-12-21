@@ -1,0 +1,397 @@
+const SITE_CONFIG = {
+  archiveUrl: 'https://ieeesbcea.com', // Update when legacy WP is moved
+  email: 'admin@ieeesbcea.com',
+  address: 'College of Engineering Adoor, Manakala PO, Adoor, Pathanamthitta, Kerala 691551'
+};
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  localStorage.setItem('theme', theme);
+  const btn = document.getElementById('theme-toggle');
+  if (btn) btn.textContent = theme === 'dark' ? 'LIGHT' : 'DARK';
+}
+
+function initTheme() {
+  const saved = localStorage.getItem('theme');
+  const preferred = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  applyTheme(saved || preferred);
+}
+
+function renderHeader(activePage) {
+  const el = document.getElementById('site-header');
+  if (!el) return;
+  el.className = 'site-header';
+  el.innerHTML = `
+    <div class="container header-inner">
+      <a href="./index.html" class="brand">
+  <img src="./assets/logos/IEEE SB CEA Black.png" alt="IEEE SB CEA" class="brand-logo logo-light" />
+  <img src="./assets/logos/IEEE SB CEA WHITE.png" alt="IEEE SB CEA" class="brand-logo logo-dark" />
+  <span>EST. 2000</span>
+</a>
+
+      <div style="display:flex; align-items:center; gap:10px;">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">DARK</button>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle Menu">MENU</button>
+      </div>
+      <nav class="nav-links" id="nav-links">
+        <a href="./index.html" class="${activePage === 'home' ? 'active' : ''}">Home</a>
+        <a href="./execom.html" class="${activePage === 'execom' ? 'active' : ''}">Execom</a>
+        <a href="./events.html" class="${activePage === 'events' ? 'active' : ''}">Events</a>
+        <a href="./achievements.html" class="${activePage === 'achievements' ? 'active' : ''}">Achievements</a>
+        <a href="${SITE_CONFIG.archiveUrl}" target="_blank" rel="noopener">Archive ↗</a>
+      </nav>
+    </div>
+  `;
+
+  document.getElementById('nav-toggle').addEventListener('click', () => {
+    document.getElementById('nav-links').classList.toggle('open');
+  });
+
+  document.getElementById('theme-toggle').addEventListener('click', () => {
+    const current = document.documentElement.getAttribute('data-theme') || 'light';
+    applyTheme(current === 'dark' ? 'light' : 'dark');
+  });
+
+  initTheme();
+}
+
+
+function renderFooter() {
+  const el = document.getElementById('site-footer');
+  if (!el) return;
+  el.className = 'site-footer';
+  el.innerHTML = `
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>IEEE Student Branch — CEA</h4>
+          <p>${SITE_CONFIG.address}</p>
+          <p style="margin-top:8px;"><a href="mailto:${SITE_CONFIG.email}">${SITE_CONFIG.email}</a></p>
+        </div>
+        <div>
+          <h4>Pages</h4>
+          <ul>
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="./execom.html">Execom</a></li>
+            <li><a href="./events.html">Events</a></li>
+            <li><a href="./achievements.html">Achievements</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Elsewhere</h4>
+          <ul>
+            <li><a href="https://www.ieee.org" target="_blank" rel="noopener">IEEE.org ↗</a></li>
+            <li><a href="https://ieeekerala.org" target="_blank" rel="noopener">IEEE Kerala Section ↗</a></li>
+            <li><a href="${SITE_CONFIG.archiveUrl}" target="_blank" rel="noopener">Legacy Site Archive ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 IEEE Student Branch, College of Engineering Adoor</span>
+        <span>Built with plain HTML / CSS / JS</span>
+      </div>
+    </div>
+  `;
+}
+
+function mediaTag(src, alt, square = false) {
+  const cls = square ? 'card-media square' : 'card-media';
+  if (src) {
+    return `<div class="${cls}"><img src="${src}" alt="${alt}" loading="lazy"></div>`;
+  }
+  return `<div class="${cls}">NO PHOTO</div>`;
+}
+
+function memberCard(m) {
+  return `
+    <article class="card">
+      ${mediaTag(m.photo, m.name, true)}
+      <div class="card-body">
+        <div class="card-meta"><span>${m.role}</span></div>
+        <h3 class="card-title">${m.name}</h3>
+        <div class="card-links">
+          ${m.email ? `<a href="mailto:${m.email}">Email</a>` : ''}
+          ${m.linkedin ? `<a href="${m.linkedin}" target="_blank" rel="noopener">LinkedIn ↗</a>` : ''}
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+function eventCard(ev) {
+  return `
+    <article class="card">
+      ${mediaTag(ev.image, ev.title, false)}
+      <div class="card-body">
+        <div class="card-meta">
+          <span>${ev.society}</span>
+          <span>${ev.date}</span>
+        </div>
+        <h3 class="card-title">${ev.title}</h3>
+        <p class="card-desc">${ev.summary}</p>
+        ${ev.link ? `<div class="card-links"><a href="${ev.link}" target="_blank" rel="noopener">Details ↗</a></div>` : ''}
+      </div>
+    </article>
+  `;
+}
+
+function achievementCard(item) {
+  return `
+    <article class="card">
+      ${mediaTag(item.image, item.title, false)}
+      <div class="card-body">
+        <div class="card-meta">
+          <span>${item.category}</span>
+          <span>${item.date}</span>
+        </div>
+        <h3 class="card-title">${item.title}</h3>
+        <p class="card-desc">${item.description}</p>
+      </div>
+    </article>
+  `;
+}
+
+/* Page Loaders */
+async function initHome() {
+  const eventsEl = document.getElementById('home-events');
+  const leadersEl = document.getElementById('home-leaders');
+
+  if (eventsEl) {
+    const events = await fetch('./data/events.json').then(r => r.json());
+    eventsEl.innerHTML = events.slice(0, 3).map(eventCard).join('');
+  }
+
+  if (leadersEl) {
+    const idx = await fetch('./data/execom/index.json').then(r => r.json());
+    const data = await fetch(`./data/execom/${idx.current}.json`).then(r => r.json());
+    const featured = data.groups
+      .flatMap(g => g.members)
+      .filter(m => m.featuredOnHome);
+    leadersEl.innerHTML = featured.map(memberCard).join('');
+  }
+}
+
+async function initExecom() {
+  const select = document.getElementById('term-select');
+  const container = document.getElementById('execom-list');
+  const idx = await fetch('./data/execom/index.json').then(r => r.json());
+
+  select.innerHTML = idx.terms
+    .map(t => `<option value="${t.id}" ${t.id === idx.current ? 'selected' : ''}>${t.label}${t.id === idx.current ? ' (Current)' : ''}</option>`)
+    .join('');
+
+async function loadTerm(termId) {
+  const data = await fetch(`./data/execom/${termId}.json`).then(r => r.json());
+  container.innerHTML = data.groups.map(group => `
+    <h2 class="group-heading">
+      ${group.logo ? `<img src="${group.logo}" alt="${group.name} logo" class="group-logo" />` : ''}
+      <span>${group.name}</span>
+    </h2>
+    <div class="grid-4">
+      ${group.members.map(memberCard).join('')}
+    </div>
+  `).join('');
+}
+
+
+  select.addEventListener('change', e => loadTerm(e.target.value));
+  loadTerm(idx.current);
+}
+
+async function initEvents() {
+  const termSelect = document.getElementById('events-term');
+  const societySelect = document.getElementById('events-society');
+  const heading = document.getElementById('events-heading');
+  const container = document.getElementById('events-list');
+
+  const events = await fetch('./data/events.json').then(r => r.json());
+  const params = new URLSearchParams(window.location.search);
+  const initialSociety = params.get('society') || 'ALL';
+
+  const terms = [...new Set(events.map(e => e.term))];
+  const societies = ['PES', 'CS', 'RAS', 'WIE', 'SIGHT', 'IAS-IES', 'EdSoc', 'Sensors'];
+
+  termSelect.innerHTML = `<option value="ALL">All Terms</option>` +
+    terms.map(t => `<option value="${t}">${t}</option>`).join('');
+
+  societySelect.innerHTML = `<option value="ALL">All Chapters</option>` +
+    societies.map(s => `<option value="${s}" ${s.toLowerCase() === initialSociety.toLowerCase() ? 'selected' : ''}>${s}</option>`).join('');
+
+  function render() {
+    const term = termSelect.value;
+    const society = societySelect.value;
+
+    heading.textContent = society === 'ALL' ? 'Events' : `${society} Events`;
+
+    const filtered = events.filter(e => {
+      const matchTerm = term === 'ALL' || e.term === term;
+      const matchSociety = society === 'ALL' || (e.society || '').toLowerCase() === society.toLowerCase();
+      return matchTerm && matchSociety;
+    });
+
+    if (filtered.length === 0) {
+      container.innerHTML = `<p class="mono" style="grid-column: 1 / -1; padding: 32px 0;">No events listed for ${society === 'ALL' ? 'this term' : society} yet.</p>`;
+      return;
+    }
+
+    container.innerHTML = filtered.map(eventCard).join('');
+  }
+
+  termSelect.addEventListener('change', render);
+  societySelect.addEventListener('change', () => {
+    const url = new URL(window.location);
+    if (societySelect.value === 'ALL') {
+      url.searchParams.delete('society');
+    } else {
+      url.searchParams.set('society', societySelect.value);
+    }
+    window.history.replaceState({}, '', url);
+    render();
+  });
+
+  render();
+}
+
+
+async function initAchievements() {
+  const select = document.getElementById('achievements-term');
+  const container = document.getElementById('achievements-list');
+  const items = await fetch('./data/achievements.json').then(r => r.json());
+  const terms = [...new Set(items.map(i => i.term))];
+
+  select.innerHTML = `<option value="ALL">All Terms</option>` +
+    terms.map(t => `<option value="${t}">${t}</option>`).join('');
+
+  function render(term) {
+    const filtered = term === 'ALL' ? items : items.filter(i => i.term === term);
+    container.innerHTML = filtered.map(achievementCard).join('');
+  }
+
+  select.addEventListener('change', e => render(e.target.value));
+  render('ALL');
+}
+/* Scroll Progress Bar */
+function initScrollProgress() {
+  const bar = document.createElement('div');
+  bar.className = 'scroll-progress';
+  document.body.prepend(bar);
+
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    bar.style.width = `${pct}%`;
+  }, { passive: true });
+}
+
+/* Scroll Reveal Observer */
+const revealObserver = new IntersectionObserver((entries, obs) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('in-view');
+      obs.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+function observeReveals(root = document) {
+  const targets = root.querySelectorAll('.section-head, .about-grid, .controls-bar, .group-heading, .card');
+  targets.forEach((el, i) => {
+    if (!el.classList.contains('reveal')) {
+      el.classList.add('reveal');
+      // Stagger cards inside the same grid
+      if (el.classList.contains('card')) {
+        const siblingIndex = [...el.parentElement.children].indexOf(el);
+        el.style.transitionDelay = `${(siblingIndex % 4) * 60}ms`;
+      }
+      revealObserver.observe(el);
+    }
+  });
+}
+
+/* Animated Counters for About Stats */
+function initCounters() {
+  const stats = document.querySelectorAll('.stat-row strong');
+  const counterObs = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      const raw = el.textContent.trim();
+      const match = raw.match(/^(\d+)(.*)$/);
+      if (!match) return;
+
+      const target = parseInt(match[1], 10);
+      const suffix = match[2] || '';
+      const startVal = target > 100 ? target - 40 : 0;
+      const duration = 900;
+      const startTime = performance.now();
+
+      function tick(now) {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.floor(startVal + (target - startVal) * eased);
+        el.textContent = `${current}${suffix}`;
+        if (progress < 1) requestAnimationFrame(tick);
+      }
+
+      requestAnimationFrame(tick);
+      obs.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+
+  stats.forEach(s => counterObs.observe(s));
+}
+
+/* Re-observe dynamically injected cards (Execom, Events, Achievements) */
+const domObserver = new MutationObserver(() => observeReveals());
+
+document.addEventListener('DOMContentLoaded', () => {
+  initScrollProgress();
+  observeReveals();
+  initCounters();
+  domObserver.observe(document.querySelector('main') || document.body, {
+    childList: true,
+    subtree: true
+  });
+});
+/* Smooth Page Swap Transitions */
+function initPageTransitions() {
+  requestAnimationFrame(() => {
+    document.body.classList.add('page-ready');
+  });
+
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a');
+    if (!link) return;
+
+    const href = link.getAttribute('href');
+    if (
+      !href ||
+      href.startsWith('#') ||
+      href.startsWith('mailto:') ||
+      href.startsWith('http') ||
+      link.target === '_blank' ||
+      e.metaKey || e.ctrlKey || e.shiftKey
+    ) {
+      return;
+    }
+
+    e.preventDefault();
+    document.body.classList.remove('page-ready');
+    document.body.classList.add('page-leaving');
+
+    setTimeout(() => {
+      window.location.href = href;
+    }, 180);
+  });
+
+  // Handle browser Back/Forward cache cleanly
+  window.addEventListener('pageshow', () => {
+    document.body.classList.remove('page-leaving');
+    document.body.classList.add('page-ready');
+  });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  initPageTransitions();
+});
