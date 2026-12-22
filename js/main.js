@@ -779,3 +779,331 @@ function initScrollProgress() {
 }
 
 initScrollProgress();
+
+async function loadHomeHighlights({
+  eventsLimit = 3,
+  achievementsLimit = 3,
+  intervalMs = 3500
+} = {}) {
+  const viewport = document.getElementById('highlights-grid');
+  if (!viewport) return;
+
+  const section = viewport.closest('.highlights-section');
+
+  const toTimestamp = (value) => {
+    const t = Date.parse(value || '');
+    return Number.isNaN(t) ? -Infinity : t;
+  };
+
+  const sortNewestFirst = (list) =>
+    [...list].sort((a, b) => {
+      const ta = toTimestamp(a.date);
+      const tb = toTimestamp(b.date);
+      if (ta === tb) return 0;
+      return tb - ta;
+    });
+
+  const fetchList = async (url, key) => {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`${url} failed: HTTP ${res.status}`);
+    const data = await res.json();
+    return Array.isArray(data) ? data : (data[key] || []);
+  };
+
+  const [eventsResult, achievementsResult] = await Promise.allSettled([
+    fetchList('./data/events.json', 'events'),
+    fetchList('./data/achievements.json', 'achievements')
+  ]);
+
+  const rawEvents = eventsResult.status === 'fulfilled' ? eventsResult.value : [];
+  const rawAchievements = achievementsResult.status === 'fulfilled' ? achievementsResult.value : [];
+
+  if (eventsResult.status === 'rejected') console.error(eventsResult.reason);
+  if (achievementsResult.status === 'rejected') console.error(achievementsResult.reason);
+
+  const events = sortNewestFirst(rawEvents)
+    .slice(0, eventsLimit)
+    .map((item) => ({
+      kind: 'event',
+      kindLabel: 'Event',
+      tag: (item.society || 'IEEE').trim(),
+      title: item.title || 'Untitled Event',
+      date: item.date || item.term || '',
+      rawDate: item.date || '',
+      text:
+        item.summary ||
+        (Array.isArray(item.description) ? item.description[0] : item.description) ||
+        '',
+      image: item.image || '',
+      href: './events.html',
+      linkText: 'View events →'
+    }));
+
+  const achievements = sortNewestFirst(rawAchievements)
+    .slice(0, achievementsLimit)
+    .map((item) => ({
+      kind: 'achievement',
+      kindLabel: 'Achievement',
+      tag: (item.category || 'Highlight').trim(),
+      title: item.title || 'Untitled Achievement',
+      date: item.date || item.term || '',
+      rawDate: item.date || '',
+      text: item.description || '',
+      image: item.image || '',
+      href: './achievements.html',
+      linkText: 'View achievements →'
+    }));
+
+  const combined = [...events, ...achievements].sort((a, b) => {
+    const ta = toTimestamp(a.rawDate);
+    const tb = toTimestamp(b.rawDate);
+    if (ta === tb) return 0;
+    return tb - ta;
+  });
+
+  if (combined.length === 0) {
+    if (section) section.hidden = true;
+    return;
+  }
+
+  viewport.setAttribute('role', 'region');
+  viewport.setAttribute('aria-roledescription', 'carousel');
+  viewport.setAttribute('aria-label', 'Recent highlights');
+  viewport.innerHTML = '';
+
+  const total = combined.length;
+
+  combined.forEach((entry, i) => {
+    const slide = document.createElement('div');
+    slide.className = 'highlight-slide';
+    slide.setAttribute('role', 'group');
+    slide.setAttribute('aria-roledescription', 'slide');
+    slide.setAttribute('aria-label', `${i + 1} of ${total}`);
+
+    const card = document.createElement('article');
+    card.className = `card highlight-card is-${entry.kind}`;
+
+    if (entry.image) {
+      card.classList.add('has-media');
+      const mediaWrap = document.createElement('div');
+      mediaWrap.className = 'highlight-media-wrap';
+
+      const img = document.createElement('img');
+      img.src = entry.image;
+      img.alt = entry.title;
+      img.className = 'card-media';
+      img.loading = i === 0 ? 'eager' : 'lazy';
+      img.decoding = 'async';
+      img.addEventListener('error', () => {
+        mediaWrap.remove();
+        card.classList.remove('has-media');
+      });
+
+      mediaWrap.appendChild(img);
+      card.appendChild(mediaWrap);
+    }
+
+    const body = document.createElement('div');
+    body.className = 'highlight-body';
+
+    const meta = document.createElement('div');
+    meta.className = 'card-meta';
+
+    const pill = document.createElement('span');
+    pill.textContent = entry.tag;
+    pill.dataset.society = entry.tag;
+
+    const dateEl = document.createElement('span');
+    dateEl.className = 'mono';
+    dateEl.textContent = entry.date;
+
+    meta.append(pill, dateEl);
+    body.appendChild(meta);
+
+    const title = document.createElement('h3');
+    title.textContent = entry.title;
+    body.appendChild(title);
+
+    if (entry.text) {
+      const desc = document.createElement('p');
+      desc.textContent = entry.text;
+      body.appendChild(desc);
+    }
+
+    const footer = document.createElement('div');
+    footer.className = 'highlight-footer';
+
+    const kind = document.createElement('span');
+    kind.className = 'highlight-kind mono';
+    kind.textContent = entry.kindLabel;
+
+    const link = document.createElement('a');
+    link.className = 'highlight-link';
+    link.href = entry.href;
+    link.textContent = entry.linkText;
+
+    footer.append(kind, link);
+    body.appendChild(footer);
+    card.appendChild(body);
+    slide.appendChild(card);
+    viewport.appendChild(slide);
+  });
+
+  // Remove old controls if re-initialized
+  const oldControls = viewport.parentElement?.querySelector('.highlights-controls');
+  if (oldControls) oldControls.remove();
+
+  if (total <= 1) return;
+
+  const controls = document.createElement('div');
+  controls.className = 'highlights-controls';
+
+  const dotsWrap = document.createElement('div');
+  dotsWrap.className = 'highlights-dots';
+
+  const dots = combined.map((_, i) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'highlights-dot';
+    dot.setAttribute('aria-label', `Show highlight ${i + 1}`);
+    dot.addEventListener('click', () => {
+      goTo(i);
+      scheduleNext();
+    });
+    dotsWrap.appendChild(dot);
+    return dot;
+  });
+
+  const nav = document.createElement('div');
+  nav.className = 'highlights-nav';
+
+  const prevBtn = document.createElement('button');
+  prevBtn.type = 'button';
+  prevBtn.className = 'highlights-btn';
+  prevBtn.setAttribute('aria-label', 'Previous highlight');
+  prevBtn.textContent = '‹';
+
+  const counter = document.createElement('span');
+  counter.className = 'highlights-counter mono';
+
+  const nextBtn = document.createElement('button');
+  nextBtn.type = 'button';
+  nextBtn.className = 'highlights-btn';
+  nextBtn.setAttribute('aria-label', 'Next highlight');
+  nextBtn.textContent = '›';
+
+  nav.append(prevBtn, counter, nextBtn);
+  controls.append(dotsWrap, nav);
+  viewport.insertAdjacentElement('afterend', controls);
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let current = 0;
+  let timer = null;
+  let scrollDebounce = null;
+  let hovered = false;
+  let focused = false;
+  let interacting = false;
+
+  const isPaused = () => hovered || focused || interacting || document.hidden;
+
+  const updateUI = (index) => {
+    current = index;
+    counter.textContent = `${index + 1} / ${total}`;
+    dots.forEach((dot, i) => {
+      const active = i === index;
+      dot.classList.toggle('active', active);
+      if (active) dot.setAttribute('aria-current', 'true');
+      else dot.removeAttribute('aria-current');
+    });
+  };
+
+  const goTo = (target, instant = false) => {
+    const nextIndex = ((target % total) + total) % total;
+    updateUI(nextIndex);
+    viewport.scrollTo({
+      left: nextIndex * viewport.clientWidth,
+      behavior: instant || reducedMotion ? 'auto' : 'smooth'
+    });
+  };
+
+  const scheduleNext = () => {
+    clearTimeout(timer);
+    if (reducedMotion || isPaused()) return;
+    timer = setTimeout(() => {
+      goTo(current + 1);
+      scheduleNext();
+    }, intervalMs);
+  };
+
+  prevBtn.addEventListener('click', () => {
+    goTo(current - 1);
+    scheduleNext();
+  });
+
+  nextBtn.addEventListener('click', () => {
+    goTo(current + 1);
+    scheduleNext();
+  });
+
+  // Sync dots and restart timer after manual trackpad/touch swipe
+  viewport.addEventListener('scroll', () => {
+    clearTimeout(scrollDebounce);
+    scrollDebounce = setTimeout(() => {
+      const width = viewport.clientWidth;
+      if (width <= 0) return;
+      const snapped = Math.round(viewport.scrollLeft / width);
+      const clamped = Math.max(0, Math.min(total - 1, snapped));
+      if (clamped !== current) {
+        updateUI(clamped);
+        scheduleNext();
+      }
+    }, 120);
+  }, { passive: true });
+
+  const hoverTargets = [viewport, controls];
+  hoverTargets.forEach((el) => {
+    el.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'mouse') {
+        hovered = true;
+        clearTimeout(timer);
+      }
+    });
+    el.addEventListener('pointerleave', (e) => {
+      if (e.pointerType === 'mouse') {
+        hovered = false;
+        scheduleNext();
+      }
+    });
+    el.addEventListener('focusin', () => {
+      focused = true;
+      clearTimeout(timer);
+    });
+    el.addEventListener('focusout', () => {
+      focused = false;
+      scheduleNext();
+    });
+  });
+
+  viewport.addEventListener('pointerdown', () => {
+    interacting = true;
+    clearTimeout(timer);
+  });
+  const endInteraction = () => {
+    if (!interacting) return;
+    interacting = false;
+    scheduleNext();
+  };
+  viewport.addEventListener('pointerup', endInteraction, { passive: true });
+  viewport.addEventListener('pointercancel', endInteraction, { passive: true });
+
+  window.addEventListener('resize', () => goTo(current, true), { passive: true });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) clearTimeout(timer);
+    else scheduleNext();
+  });
+
+  updateUI(0);
+  scheduleNext();
+}
+
+loadHomeHighlights();

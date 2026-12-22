@@ -1475,3 +1475,258 @@ body,
   pointer-events: none;
   z-index: 60;
 }
+/* =========================================
+   HOMEPAGE HIGHLIGHTS CAROUSEL (1-AT-A-TIME)
+   ========================================= */
+
+.section-head-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+}
+
+.highlights-grid {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.highlights-grid::-webkit-scrollbar {
+  display: none;
+}
+
+.highlight-slide {
+  flex: 0 0 100%;
+  min-width: 100%;
+  box-sizing: border-box;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  padding: 4px 2px 12px; /* room so border and shadow never clip */
+}
+
+.highlight-card {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr;
+  height: 100%;
+  min-height: 228px;
+  padding: 0;
+  background: #ffffff;
+  border: 1px solid #d3e1ef;
+  border-radius: 10px;
+  box-shadow: 0 4px 14px rgba(0, 40, 85, 0.06);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.highlight-card:hover {
+  transform: none; /* avoid top-edge clipping inside the scroll viewport */
+  border-color: #7ab4e0;
+  box-shadow: 0 8px 22px rgba(0, 98, 155, 0.11);
+}
+
+/* Split layout only when a working image is present */
+.highlight-card.has-media {
+  grid-template-columns: minmax(0, 42%) minmax(0, 1fr);
+}
+
+/* Crisp top bar following rounded corners cleanly */
+.highlight-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--ieee-blue);
+  z-index: 2;
+}
+
+.highlight-card.is-achievement::before {
+  background: var(--accent);
+}
+
+.highlight-media-wrap {
+  background: var(--band-sky);
+  overflow: hidden;
+  min-height: 220px;
+}
+
+.highlight-card .card-media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 0;
+}
+
+.highlight-body {
+  padding: 28px 30px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.highlight-card .card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.highlight-card .card-meta .mono {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.highlight-card h3 {
+  color: var(--ieee-navy);
+  font-size: clamp(1.2rem, 2vw, 1.45rem);
+  line-height: 1.3;
+  margin: 0;
+}
+
+.highlight-card p {
+  color: #334e68;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  max-width: 68ch;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.highlight-footer {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid #e4ecf5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.highlight-kind {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ieee-blue);
+}
+
+.highlight-card.is-achievement .highlight-kind {
+  color: var(--accent-dark);
+}
+
+.highlight-link {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ieee-navy);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.highlight-link:hover {
+  color: var(--accent-dark);
+}
+
+/* Carousel controls bar below the slide */
+.highlights-controls {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.highlights-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.highlights-dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: #b9cde2;
+  cursor: pointer;
+  transition: width 0.25s ease, background-color 0.2s ease;
+}
+
+.highlights-dot:hover {
+  background: var(--ieee-blue);
+}
+
+.highlights-dot.active {
+  width: 28px;
+  background: var(--accent);
+}
+
+.highlights-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.highlights-counter {
+  font-size: 0.8rem;
+  color: #486581;
+  min-width: 42px;
+  text-align: center;
+}
+
+.highlights-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid #bfd3e7;
+  background: #ffffff;
+  color: var(--ieee-navy);
+  font-size: 1.25rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.highlights-btn:hover {
+  background: var(--ieee-navy);
+  border-color: var(--ieee-navy);
+  color: #ffffff;
+}
+
+.highlights-btn:focus-visible,
+.highlights-dot:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+  .highlight-card.has-media {
+    grid-template-columns: 1fr;
+  }
+
+  .highlight-media-wrap {
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+  }
+
+  .highlight-body {
+    padding: 22px 20px 20px;
+  }
+}
