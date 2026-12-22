@@ -528,84 +528,63 @@ async function initChapterDetail() {
 }
 
 async function initResources() {
-  const highlightsEl = document.getElementById('resources-highlights');
   const magazinesEl = document.getElementById('resources-magazines');
   const speakersEl = document.getElementById('resources-speakers');
-  if (!highlightsEl) return;
+  if (!magazinesEl && !speakersEl) return;
 
-  const [resources, events, achievements] = await Promise.all([
-    fetch('./data/resources.json').then(r => r.json()).catch(() => ({ magazines: [], speakers: [] })),
-    fetch('./data/events.json').then(r => r.json()).catch(() => []),
-    fetch('./data/achievements.json').then(r => r.json()).catch(() => [])
-  ]);
+  const resources = await fetch('./data/resources.json')
+    .then(r => (r.ok ? r.json() : { magazines: [], speakers: [] }))
+    .catch(() => ({ magazines: [], speakers: [] }));
 
-  // 1. Highlights (from events + achievements marked highlight: true)
-  const highlightedEvents = events.filter(e => e.highlight).map(e => ({ ...e, _type: 'event' }));
-  const highlightedAch = achievements.filter(a => a.highlight).map(a => ({ ...a, _type: 'achievement' }));
-  const highlights = [...highlightedEvents, ...highlightedAch].slice(0, 3);
-
-  highlightsEl.innerHTML = highlights.length
-    ? highlights.map(item => item._type === 'event'
-        ? eventCard(item)
-        : `
-          <div class="card">
+  // Weekly Magazines
+  if (magazinesEl) {
+    const mags = resources.magazines || [];
+    magazinesEl.innerHTML = mags.length
+      ? mags.map(m => `
+          <a href="${m.url}" target="_blank" rel="noopener" class="card">
+            <div class="card-media">
+              ${m.cover ? `<img src="${m.cover}" alt="${m.title}" loading="lazy" />` : '<span>MAGAZINE</span>'}
+            </div>
             <div class="card-body">
               <div class="card-meta">
-                <span>${item.society || 'Achievement'}</span>
-                <span>${item.date || item.year || ''}</span>
+                <span>Weekly Magazine</span>
+                <span>${m.date || ''}</span>
               </div>
-              <h3 class="card-title">${item.title}</h3>
-              <p class="card-desc">${item.description || ''}</p>
+              <h3 class="card-title">${m.title}</h3>
+              <p class="card-desc">${m.summary || ''}</p>
+              <div class="card-links">
+                <span>Read / Download ↗</span>
+              </div>
             </div>
-          </div>
-        `
-      ).join('')
-    : `<p class="mono" style="grid-column:1 / -1;">No highlights pinned yet.</p>`;
+          </a>
+        `).join('')
+      : `<p class="mono" style="grid-column:1 / -1;">No magazines published yet.</p>`;
+  }
 
-  // 2. Weekly Magazines
-  const mags = resources.magazines || [];
-  magazinesEl.innerHTML = mags.length
-    ? mags.map(m => `
-        <a href="${m.url}" target="_blank" rel="noopener" class="card">
-          <div class="card-media">
-            ${m.cover ? `<img src="${m.cover}" alt="${m.title}" loading="lazy" />` : '<span>MAGAZINE</span>'}
-          </div>
-          <div class="card-body">
-            <div class="card-meta">
-              <span>Weekly Magazine</span>
-              <span>${m.date || ''}</span>
+  // Our Speakers
+  if (speakersEl) {
+    const speakers = resources.speakers || [];
+    speakersEl.innerHTML = speakers.length
+      ? speakers.map(s => `
+          <div class="card">
+            <div class="card-media">
+              ${s.photo ? `<img src="${s.photo}" alt="${s.name}" loading="lazy" />` : '<span>SPEAKER</span>'}
             </div>
-            <h3 class="card-title">${m.title}</h3>
-            <p class="card-desc">${m.summary || ''}</p>
-            <div class="card-links">
-              <span>Read / Download ↗</span>
+            <div class="card-body">
+              <div class="card-meta">
+                <span>${s.role || 'Speaker'}</span>
+                <span>${s.date || ''}</span>
+              </div>
+              <h3 class="card-title">${s.name}</h3>
+              <p class="card-desc">${s.topic || ''}</p>
+              ${s.linkedin ? `<div class="card-links"><a href="${s.linkedin}" target="_blank" rel="noopener">LinkedIn ↗</a></div>` : ''}
             </div>
           </div>
-        </a>
-      `).join('')
-    : `<p class="mono" style="grid-column:1 / -1;">No magazines published yet.</p>`;
-
-  // 3. Our Speakers
-  const speakers = resources.speakers || [];
-  speakersEl.innerHTML = speakers.length
-    ? speakers.map(s => `
-        <div class="card">
-          <div class="card-media">
-            ${s.photo ? `<img src="${s.photo}" alt="${s.name}" loading="lazy" />` : '<span>SPEAKER</span>'}
-          </div>
-          <div class="card-body">
-            <div class="card-meta">
-              <span>${s.role || 'Speaker'}</span>
-              <span>${s.date || ''}</span>
-            </div>
-            <h3 class="card-title">${s.name}</h3>
-            <p class="card-desc">${s.topic || ''}</p>
-            ${s.linkedin ? `<div class="card-links"><a href="${s.linkedin}" target="_blank" rel="noopener">LinkedIn ↗</a></div>` : ''}
-          </div>
-        </div>
-      `).join('')
-    : `<p class="mono" style="grid-column:1 / -1;">No speakers listed yet.</p>`;
+        `).join('')
+      : `<p class="mono" style="grid-column:1 / -1;">No speakers listed yet.</p>`;
+  }
 }
+
 
 function initHeroParticles() {
   const hero = document.querySelector('.hero');
@@ -781,9 +760,8 @@ function initScrollProgress() {
 initScrollProgress();
 
 async function loadHomeHighlights({
-  eventsLimit = 3,
-  achievementsLimit = 3,
-  intervalMs = 3500
+  limit = 6,
+  intervalMs = 5000
 } = {}) {
   const viewport = document.getElementById('highlights-grid');
   if (!viewport) return;
@@ -795,85 +773,49 @@ async function loadHomeHighlights({
     return Number.isNaN(t) ? -Infinity : t;
   };
 
-  const sortNewestFirst = (list) =>
-    [...list].sort((a, b) => {
+  let rawAchievements = [];
+  try {
+    const res = await fetch('./data/achievements.json');
+    if (!res.ok) throw new Error(`./data/achievements.json failed: HTTP ${res.status}`);
+    const data = await res.json();
+    rawAchievements = Array.isArray(data) ? data : (data.achievements || []);
+  } catch (err) {
+    console.error(err);
+    if (section) section.hidden = true;
+    return;
+  }
+
+  const achievements = [...rawAchievements]
+    .sort((a, b) => {
       const ta = toTimestamp(a.date);
       const tb = toTimestamp(b.date);
       if (ta === tb) return 0;
       return tb - ta;
-    });
-
-  const fetchList = async (url, key) => {
-    const res = await fetch(url);
-    if (!res.ok) throw new Error(`${url} failed: HTTP ${res.status}`);
-    const data = await res.json();
-    return Array.isArray(data) ? data : (data[key] || []);
-  };
-
-  const [eventsResult, achievementsResult] = await Promise.allSettled([
-    fetchList('./data/events.json', 'events'),
-    fetchList('./data/achievements.json', 'achievements')
-  ]);
-
-  const rawEvents = eventsResult.status === 'fulfilled' ? eventsResult.value : [];
-  const rawAchievements = achievementsResult.status === 'fulfilled' ? achievementsResult.value : [];
-
-  if (eventsResult.status === 'rejected') console.error(eventsResult.reason);
-  if (achievementsResult.status === 'rejected') console.error(achievementsResult.reason);
-
-  const events = sortNewestFirst(rawEvents)
-    .slice(0, eventsLimit)
+    })
+    .slice(0, limit)
     .map((item) => ({
-      kind: 'event',
-      kindLabel: 'Event',
-      tag: (item.society || 'IEEE').trim(),
-      title: item.title || 'Untitled Event',
-      date: item.date || item.term || '',
-      rawDate: item.date || '',
-      text:
-        item.summary ||
-        (Array.isArray(item.description) ? item.description[0] : item.description) ||
-        '',
-      image: item.image || '',
-      href: './events.html',
-      linkText: 'View events →'
-    }));
-
-  const achievements = sortNewestFirst(rawAchievements)
-    .slice(0, achievementsLimit)
-    .map((item) => ({
-      kind: 'achievement',
-      kindLabel: 'Achievement',
       tag: (item.category || 'Highlight').trim(),
       title: item.title || 'Untitled Achievement',
       date: item.date || item.term || '',
-      rawDate: item.date || '',
       text: item.description || '',
       image: item.image || '',
       href: './achievements.html',
       linkText: 'View achievements →'
     }));
 
-  const combined = [...events, ...achievements].sort((a, b) => {
-    const ta = toTimestamp(a.rawDate);
-    const tb = toTimestamp(b.rawDate);
-    if (ta === tb) return 0;
-    return tb - ta;
-  });
-
-  if (combined.length === 0) {
+  if (achievements.length === 0) {
     if (section) section.hidden = true;
     return;
   }
 
   viewport.setAttribute('role', 'region');
   viewport.setAttribute('aria-roledescription', 'carousel');
-  viewport.setAttribute('aria-label', 'Recent highlights');
+  viewport.setAttribute('aria-label', 'Recent achievements');
   viewport.innerHTML = '';
 
-  const total = combined.length;
+  const total = achievements.length;
 
-  combined.forEach((entry, i) => {
+  achievements.forEach((entry, i) => {
     const slide = document.createElement('div');
     slide.className = 'highlight-slide';
     slide.setAttribute('role', 'group');
@@ -881,7 +823,7 @@ async function loadHomeHighlights({
     slide.setAttribute('aria-label', `${i + 1} of ${total}`);
 
     const card = document.createElement('article');
-    card.className = `card highlight-card is-${entry.kind}`;
+    card.className = 'card highlight-card is-achievement';
 
     if (entry.image) {
       card.classList.add('has-media');
@@ -935,7 +877,7 @@ async function loadHomeHighlights({
 
     const kind = document.createElement('span');
     kind.className = 'highlight-kind mono';
-    kind.textContent = entry.kindLabel;
+    kind.textContent = 'Achievement';
 
     const link = document.createElement('a');
     link.className = 'highlight-link';
@@ -949,7 +891,6 @@ async function loadHomeHighlights({
     viewport.appendChild(slide);
   });
 
-  // Remove old controls if re-initialized
   const oldControls = viewport.parentElement?.querySelector('.highlights-controls');
   if (oldControls) oldControls.remove();
 
@@ -961,11 +902,11 @@ async function loadHomeHighlights({
   const dotsWrap = document.createElement('div');
   dotsWrap.className = 'highlights-dots';
 
-  const dots = combined.map((_, i) => {
+  const dots = achievements.map((_, i) => {
     const dot = document.createElement('button');
     dot.type = 'button';
     dot.className = 'highlights-dot';
-    dot.setAttribute('aria-label', `Show highlight ${i + 1}`);
+    dot.setAttribute('aria-label', `Show achievement ${i + 1}`);
     dot.addEventListener('click', () => {
       goTo(i);
       scheduleNext();
@@ -980,7 +921,7 @@ async function loadHomeHighlights({
   const prevBtn = document.createElement('button');
   prevBtn.type = 'button';
   prevBtn.className = 'highlights-btn';
-  prevBtn.setAttribute('aria-label', 'Previous highlight');
+  prevBtn.setAttribute('aria-label', 'Previous achievement');
   prevBtn.textContent = '‹';
 
   const counter = document.createElement('span');
@@ -989,7 +930,7 @@ async function loadHomeHighlights({
   const nextBtn = document.createElement('button');
   nextBtn.type = 'button';
   nextBtn.className = 'highlights-btn';
-  nextBtn.setAttribute('aria-label', 'Next highlight');
+  nextBtn.setAttribute('aria-label', 'Next achievement');
   nextBtn.textContent = '›';
 
   nav.append(prevBtn, counter, nextBtn);
@@ -1045,7 +986,6 @@ async function loadHomeHighlights({
     scheduleNext();
   });
 
-  // Sync dots and restart timer after manual trackpad/touch swipe
   viewport.addEventListener('scroll', () => {
     clearTimeout(scrollDebounce);
     scrollDebounce = setTimeout(() => {
@@ -1060,8 +1000,7 @@ async function loadHomeHighlights({
     }, 120);
   }, { passive: true });
 
-  const hoverTargets = [viewport, controls];
-  hoverTargets.forEach((el) => {
+  [viewport, controls].forEach((el) => {
     el.addEventListener('pointerenter', (e) => {
       if (e.pointerType === 'mouse') {
         hovered = true;
