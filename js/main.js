@@ -11,9 +11,7 @@ function initLoader() {
   const loader = document.createElement('div');
   loader.className = 'page-loader';
   loader.innerHTML = `
-    <img src="./assets/logos/IEEE SB CEA Black.png" alt="IEEE SB CEA" class="loader-logo logo-light" />
-<img src="./assets/logos/IEEE SB CEA WHITE.png" alt="IEEE SB CEA" class="loader-logo logo-dark" />
-
+    <img src="./assets/logos/IEEE SB CEA Black.png" alt="IEEE SB CEA" class="loader-logo" />
     <div class="loader-bar-track"><div class="loader-bar-fill"></div></div>
     <span class="mono">IEEE SB CEA</span>
   `;
@@ -32,40 +30,22 @@ function initLoader() {
     window.addEventListener('load', dismiss, { once: true });
   }
 }
-function applyTheme(theme) {
-  document.documentElement.setAttribute('data-theme', theme);
-  localStorage.setItem('sbcea_theme', theme);
-  const btn = document.getElementById('theme-toggle');
-  if (btn) btn.textContent = theme === 'dark' ? 'LIGHT' : 'DARK';
-}
-
-function initTheme() {
-  const saved = localStorage.getItem('sbcea_theme') || 'light';
-  applyTheme(saved);
-}
-
-initTheme();
-
 function renderHeader(activePage) {
   const el = document.getElementById('site-header');
   if (!el) return;
   el.className = 'site-header';
-  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
 
   el.innerHTML = `
     <div class="container header-inner">
       <a href="./index.html" class="brand">
-        <img src="./assets/logos/IEEE SB CEA Black.png" alt="IEEE SB CEA" class="brand-logo logo-light" />
-        <img src="./assets/logos/IEEE SB CEA WHITE.png" alt="IEEE SB CEA" class="brand-logo logo-dark" />
+        <img src="./assets/logos/IEEE SB CEA Black.png" alt="IEEE SB CEA" class="brand-logo" />
         <span>EST. 2000</span>
       </a>
-      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Theme">${isDark ? 'LIGHT' : 'DARK'}</button>
       <button class="nav-toggle" id="nav-toggle" aria-label="Toggle Menu" aria-expanded="false">
         <span></span>
         <span></span>
         <span></span>
       </button>
-
       <nav class="nav-links" id="nav-links">
         <a href="./index.html" class="${activePage === 'home' ? 'active' : ''}">Home</a>
         <a href="./execom.html" class="${activePage === 'execom' ? 'active' : ''}">Execom</a>
@@ -77,12 +57,7 @@ function renderHeader(activePage) {
     </div>
   `;
 
-  document.getElementById('theme-toggle').addEventListener('click', () => {
-    const current = document.documentElement.getAttribute('data-theme');
-    applyTheme(current === 'dark' ? 'light' : 'dark');
-  });
-
-    const navToggle = document.getElementById('nav-toggle');
+  const navToggle = document.getElementById('nav-toggle');
   const navLinks = document.getElementById('nav-links');
 
   navToggle.addEventListener('click', () => {
@@ -90,11 +65,7 @@ function renderHeader(activePage) {
     navToggle.classList.toggle('open', isOpen);
     navToggle.setAttribute('aria-expanded', isOpen);
   });
-
 }
-
-
-
 
 function renderFooter() {
   const el = document.getElementById('site-footer');
@@ -713,9 +684,7 @@ function initHeroParticles() {
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(q.x, q.y);
-          ctx.strokeStyle = isDark
-            ? `rgba(46, 163, 255, ${(1 - dist / 130) * 0.4})`
-            : `rgba(0, 98, 155, ${(1 - dist / 130) * 0.25})`;
+          ctx.strokeStyle = `rgba(0, 98, 155, ${(1 - dist / 130) * 0.25})`;
           ctx.lineWidth = 1;
           ctx.stroke();
         }
@@ -731,9 +700,7 @@ function initHeroParticles() {
       ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
       ctx.shadowBlur = isDark && p.connected ? 12 : 0;
       ctx.shadowColor = isDark ? 'rgba(46, 163, 255, 0.2)' : 'transparent';
-      ctx.fillStyle = isDark
-        ? (p.connected ? 'rgba(46, 163, 255, 0.2)' : 'rgba(46, 163, 255, 0.2)')
-        : (p.connected ? 'rgba(0, 98, 155, 0.2)' : 'rgba(0, 98, 155, 0.2)');
+      ctx.fillStyle = p.connected ? 'rgba(0, 98, 155, 0.85)' : 'rgba(0, 98, 155, 0.35)';
       ctx.fill();
       ctx.shadowBlur = 0;
     }

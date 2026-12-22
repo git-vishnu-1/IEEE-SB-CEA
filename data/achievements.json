@@ -1,9 +1,73 @@
 [
   {
+    "term": "2022-2023",
+    "title": "IEEE Regional Exemplary Student Branch Award",
+    "date": "2022",
+    "category": "Region 10",
+    "description": "Brief description of the recognition, competition, or grant.",
+    "image": ""
+  },
+  {
+    "term": "2022-2023",
+    "title": "The Darrel Chong Student Activity Award",
+    "date": "2022",
+    "category": "Region 10",
+    "description": "Brief description of the recognition, competition, or grant.",
+    "image": ""
+  },
+  {
+    "term": "2023-2024",
+    "title": "Outstanding Student Branch Award",
+    "date": "2023",
+    "category": "IEEE Kerala Section",
+    "description": "Brief description of the recognition, competition, or grant.",
+    "image": ""
+  },
+  {
+    "term": "2023-2024",
+    "title": "Inspiring SIGHT Group Award",
+    "date": "2023",
+    "category": "IEEE SIGHT Kerala Section",
+    "description": "Brief description of the recognition, competition, or grant.",
+    "image": ""
+  },
+  {
+    "term": "2023-2024",
+    "title": "Outstanding Humanitarian Student Volunteer Award",
+    "date": "2023",
+    "category": "IEEE Kerala Section",
+    "description": "Brief description of the recognition, competition, or grant.",
+    "image": ""
+  },
+  {
+    "term": "2023-2024",
+    "title": "IEEE PES Outstanding Chapter Volunteer Award",
+    "date": "2023",
+    "category": "IEEE PES Kerala Section",
+    "description": "Brief description of the recognition, competition, or grant.",
+    "image": ""
+  },
+  {
+    "term": "2024-2025",
+    "title": "Outstanding Branch Counselor Award",
+    "date": "2024",
+    "category": "IEEE Kerala Section",
+    "description": "Brief description of the recognition, competition, or grant.",
+    "image": ""
+  },
+  {
     "term": "2025-2026",
-    "title": "Sample Achievement Title",
-    "date": "2026-02",
-    "category": "Branch Award",
+    "title": "Outstanding Student Branch Special Mention",
+    "date": "2025",
+    "category": "IEEE Kerala Section",
+    "description": "Brief description of the recognition, competition, or grant.",
+    "image": ""
+  },
+  {
+    "term": "2025-2026",
+    "title": "Outstanding Student Volunteer Award",
+    "date": "2025",
+    "category": "IEEE EdSoc Kerala Section",
     "description": "Brief description of the recognition, competition, or grant.",
     "image": ""
   }
