@@ -6,7 +6,7 @@
       "logo": "./assets/logos/IEEE SB CEA Black.png",
       "members": [
         { "name": "Prof. Raji A", "role": "Branch Counselor", "email": "rajia1234@gmail.com", "linkedin": "", "photo": "./assets/photos/Raji miss.jpg", "featuredOnHome": true },
-        { "name": "Sidharth M", "role": "Chairperson", "email": "sidhumpillaim56@gmail.com", "linkedin": "https://www.linkedin.com/in/sidharth-m-mvk", "photo": "./assets/photos/Sidharth M.jpg" },
+        { "name": "Sidharth M", "role": "Chairperson", "email": "sidhumpillaim56@gmail.com", "linkedin": "https://www.linkedin.com/in/sidharth-m-mvk", "photo": "https://drive.google.com/file/d/1Ze09NzsexLwDZD9XEVoNRwRiaZdBNy4q/view?usp=sharing", "featuredOnHome": true },
         { "name": "Arjun Santhosh", "role": "Vice Chairperson", "email": "arjunsanthoshvktm@gmail.com", "linkedin": "https://www.linkedin.com/in/arjun-santhosh-b2503328b", "photo": "./assets/photos/Arjun Santhosh_.jpg", "featuredOnHome": true },
         { "name": "Hiba Rahim", "role": "Joint Secretary", "email": "hibarahim3106@gmail.com", "linkedin": "https://www.linkedin.com/in/hiba-rahim-74a9b2389", "photo": "./assets/photos/Hiba Rahim.jpg" },
         { "name": "Gokul S", "role": "Treasurer", "email": "ieee.gokuls@gmail.com", "linkedin": "https://www.linkedin.com/in/gokuls21", "photo": "./assets/photos/Gokul S.jpg" },

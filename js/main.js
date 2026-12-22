@@ -684,7 +684,7 @@ function initHeroParticles() {
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(q.x, q.y);
-          ctx.strokeStyle = `rgba(0, 98, 155, ${(1 - dist / 130) * 0.25})`;
+          ctx.strokeStyle = `rgba(125, 211, 252, ${(1 - dist / 130) * 0.35})`;
           ctx.lineWidth = 1;
           ctx.stroke();
         }
@@ -700,7 +700,8 @@ function initHeroParticles() {
       ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
       ctx.shadowBlur = isDark && p.connected ? 12 : 0;
       ctx.shadowColor = isDark ? 'rgba(46, 163, 255, 0.2)' : 'transparent';
-      ctx.fillStyle = p.connected ? 'rgba(0, 98, 155, 0.85)' : 'rgba(0, 98, 155, 0.35)';
+      ctx.fillStyle = 'rgba(224, 176, 138, 0.72)';
+
       ctx.fill();
       ctx.shadowBlur = 0;
     }
@@ -715,3 +716,66 @@ function initHeroParticles() {
 document.addEventListener('DOMContentLoaded', () => {
   initHeroParticles();
 });
+
+
+
+function tagSocietyPills() {
+  document.querySelectorAll('.card-meta span:first-child').forEach(el => {
+    const label = el.textContent.trim();
+    if (label) el.dataset.society = label;
+  });
+}
+
+// Re-tag whenever async cards finish rendering
+new MutationObserver(tagSocietyPills).observe(document.body, {
+  childList: true,
+  subtree: true
+});
+tagSocietyPills();
+
+function applyChapterTheme() {
+  if (!window.location.pathname.includes('chapter.html')) return;
+  const id = new URLSearchParams(window.location.search).get('id');
+  if (id) document.body.dataset.chapter = id.toLowerCase();
+}
+
+applyChapterTheme();
+
+
+function initScrollProgress() {
+  const header = document.getElementById('site-header');
+  if (!header) return;
+
+  let bar = header.querySelector('.scroll-progress');
+  if (!bar) {
+    bar = document.createElement('div');
+    bar.className = 'scroll-progress';
+    bar.setAttribute('aria-hidden', 'true');
+    header.appendChild(bar);
+  }
+
+  let ticking = false;
+
+  const update = () => {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const maxScroll =
+      document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const progress =
+      maxScroll > 0 ? Math.min(Math.max(scrollTop / maxScroll, 0), 1) : 0;
+    bar.style.transform = `scaleX(${progress})`;
+    ticking = false;
+  };
+
+  const onScroll = () => {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(update);
+    }
+  };
+
+  update();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+}
+
+initScrollProgress();

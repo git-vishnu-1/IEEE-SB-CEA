@@ -98,14 +98,6 @@ img {
   font-size: 0.92rem;
 }
 
-.nav-links a:hover,
-.nav-links a.active {
-  color: var(--ieee-blue);
-  text-decoration: underline;
-  text-underline-offset: 6px;
-  text-decoration-thickness: 2px;
-}
-
 .nav-toggle {
   display: none;
   background: none;
@@ -1050,4 +1042,436 @@ select,
 #execom-grid .card-media,
 #home-leadership .card-media {
   aspect-ratio: 4 / 5;
+}
+/* =========================================
+   BOLD COLOR COMBO THEME LAYER (MUTED COPPER)
+   ========================================= */
+
+:root {
+  --ieee-navy: #002855;
+  --ieee-blue: #00629b;
+  --ieee-cyan: #00b5e2;
+  --accent: #b87344;
+  --accent-btn: #a35f33;
+  --accent-btn-hover: #8f5129;
+  --accent-dark: #7a4421;
+  --accent-soft: #f6ede6;
+  --accent-border: #dfbda3;
+  --accent-on-navy: #e0b08a;
+  --band-sky: #e8f1fa;
+  --band-border: #d0e1f2;
+}
+
+/* 1. Sticky Header with Top Navy → Blue → Copper Strip */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #d7e3ef;
+  padding-top: 4px;
+}
+
+.site-header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #002855 0%, #00629b 62%, var(--accent) 100%);
+}
+
+/* Muted copper "EST. 2000" badge */
+.brand span {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent-dark);
+  font-weight: 600;
+}
+
+.nav-links a.active {
+  color: var(--ieee-blue);
+  border-bottom-color: var(--accent);
+}
+
+/* 2. Deep IEEE Navy/Blue Hero */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 84% 24%, rgba(0, 181, 226, 0.18), transparent 44%),
+    radial-gradient(circle at 12% 88%, rgba(184, 115, 68, 0.22), transparent 44%),
+    linear-gradient(135deg, #001d3d 0%, #003566 52%, #00588c 100%);
+  color: #f8fafc;
+  border-bottom: 4px solid var(--accent);
+}
+
+.hero .mono {
+  color: var(--accent-on-navy);
+  letter-spacing: 0.08em;
+}
+
+.hero h1 {
+  color: #ffffff;
+}
+
+.hero p {
+  color: #d6e6f5;
+}
+
+.hero .btn-primary {
+  background: var(--accent-btn);
+  border-color: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(163, 95, 51, 0.32);
+}
+
+.hero .btn-primary:hover {
+  background: var(--accent-btn-hover);
+  border-color: var(--accent-on-navy);
+  transform: translateY(-1px);
+}
+
+.hero .btn:not(.btn-primary) {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+  backdrop-filter: blur(4px);
+}
+
+.hero .btn:not(.btn-primary):hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: #ffffff;
+}
+
+/* Turns black hero PNG crisp white (remove if you swap src to IEEE SB CEA WHITE.png) */
+.hero-visual img {
+  filter: brightness(0) invert(1) drop-shadow(0 8px 24px rgba(0, 0, 0, 0.25));
+}
+
+/* 3. Sky-Tinted Alternating Sections with Subtle Blueprint Grid */
+main > section:not(.hero):nth-of-type(even) {
+  background-color: var(--band-sky);
+  background-image: radial-gradient(rgba(0, 98, 155, 0.12) 1px, transparent 1px);
+  background-size: 22px 22px;
+  border-top: 1px solid var(--band-border);
+  border-bottom: 1px solid var(--band-border);
+}
+
+.section-head h2 {
+  color: var(--ieee-navy);
+  border-left: 4px solid var(--ieee-blue);
+}
+
+/* Crisp cards floating off tinted sections */
+.card {
+  background: #ffffff;
+  border-color: #d3e1ef;
+  box-shadow: 0 3px 12px rgba(0, 40, 85, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.card:hover {
+  border-color: #7ab4e0;
+  box-shadow: 0 10px 24px rgba(0, 98, 155, 0.12);
+  transform: translateY(-2px);
+}
+
+/* About container accent */
+.about-grid {
+  background: #ffffff;
+  border-top: 4px solid var(--ieee-blue);
+  box-shadow: 0 6px 20px rgba(0, 40, 85, 0.07);
+}
+
+/* 4. Pastel-Tinted Chapter Cards (3x3 Grid) */
+.chapters-grid a[href*="id=PES"]     { --ch: #00843d; --ch-bg: #edf8f2; --ch-bd: #b5e2c6; }
+.chapters-grid a[href*="id=CS"]      { --ch: #d96b0b; --ch-bg: #fff4ea; --ch-bd: #fbd2aa; }
+.chapters-grid a[href*="id=RAS"]     { --ch: #981e32; --ch-bg: #fbefef; --ch-bd: #ebbfc6; }
+.chapters-grid a[href*="id=WIE"]     { --ch: #6c2c91; --ch-bg: #f4eef9; --ch-bd: #d8c0ea; }
+.chapters-grid a[href*="id=SIGHT"]   { --ch: #e87722; --ch-bg: #fff3ea; --ch-bd: #f8cca6; }
+.chapters-grid a[href*="id=IAS-IES"] { --ch: #007377; --ch-bg: #eaf6f6; --ch-bd: #b2ddde; }
+.chapters-grid a[href*="id=EdSoc"]   { --ch: #00629b; --ch-bg: #edf5fb; --ch-bd: #b7d6ee; }
+.chapters-grid a[href*="id=Sensors"] { --ch: #009ca6; --ch-bg: #eaf8f9; --ch-bd: #b1e2e5; }
+
+.chapters-grid a[href*="id="] {
+  background: var(--ch-bg, #f4f7fb);
+  border: 1px solid var(--ch-bd, #d3e1ef);
+  border-top: 4px solid var(--ch, var(--ieee-blue));
+  box-shadow: 0 3px 10px rgba(0, 40, 85, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.chapters-grid a[href*="id="]:hover {
+  border-color: var(--ch, var(--ieee-blue));
+  box-shadow: 0 10px 22px rgba(0, 40, 85, 0.11);
+  transform: translateY(-3px);
+}
+
+/* 5. Society Pills on Events, Achievements & Resources Cards */
+.card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.card-meta span:first-child {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  background: #e6f1fb;
+  color: #005487;
+  border: 1px solid #bfdcf4;
+}
+
+/* Optional data-society colors (wired up by tagSocietyPills() in js/main.js) */
+.card-meta span[data-society="PES"]     { background: #e6f6ed; color: #006930; border-color: #aedec1; }
+.card-meta span[data-society="CS"]      { background: #fff0e0; color: #b55300; border-color: #f8cba0; }
+.card-meta span[data-society="RAS"]     { background: #f9e6ea; color: #7e1829; border-color: #e6b4be; }
+.card-meta span[data-society="WIE"]     { background: #f2e8fa; color: #582278; border-color: #d4b7ea; }
+.card-meta span[data-society="SIGHT"]   { background: #fff0e3; color: #bd5b10; border-color: #f5c69d; }
+.card-meta span[data-society="IAS-IES"] { background: #e4f4f4; color: #005d60; border-color: #a9d9db; }
+.card-meta span[data-society="EdSoc"]   { background: #e6f1fb; color: #004e7c; border-color: #b4d5ee; }
+.card-meta span[data-society="Sensors"] { background: #e3f7f8; color: #00747b; border-color: #a7dfe2; }
+.card-meta span[data-society="Weekly Magazine"],
+.card-meta span[data-society="Highlight"] {
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  border-color: var(--accent-border);
+}
+
+/* 6. Deep IEEE Navy Footer */
+footer#site-footer {
+  background: linear-gradient(180deg, #07203d 0%, #041326 100%);
+  color: #dbe6f2;
+  border-top: 4px solid var(--accent);
+}
+
+footer#site-footer h3,
+footer#site-footer h4,
+footer#site-footer strong {
+  color: #ffffff;
+}
+
+footer#site-footer p,
+footer#site-footer .mono {
+  color: #9cb6d1;
+}
+
+footer#site-footer a {
+  color: #7dd3fc;
+}
+
+footer#site-footer a:hover {
+  color: var(--accent-on-navy);
+}
+
+footer#site-footer img {
+  filter: brightness(0) invert(1);
+}
+
+footer#site-footer .footer-bottom,
+footer#site-footer hr {
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+/* =========================================
+   SUB-PAGES THEME LAYER
+   ========================================= */
+
+/* 1. Navy + Copper Banner for Sub-Page Headers
+   (Matches .page-head / .page-header / .page-hero — swap to your actual class) */
+.page-head,
+.page-header,
+.page-hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 86% 20%, rgba(0, 181, 226, 0.16), transparent 45%),
+    radial-gradient(circle at 12% 90%, rgba(184, 115, 68, 0.20), transparent 42%),
+    linear-gradient(135deg, #001d3d 0%, #003566 56%, #00588c 100%);
+  color: #f8fafc;
+  border-bottom: 4px solid var(--accent);
+  padding: 56px 0 44px;
+}
+
+.page-head .mono,
+.page-header .mono,
+.page-hero .mono {
+  color: var(--accent-on-navy);
+}
+
+.page-head h1,
+.page-header h1,
+.page-hero h1 {
+  color: #ffffff;
+}
+
+.page-head p,
+.page-header p,
+.page-hero p {
+  color: #d6e6f5;
+  max-width: 65ch;
+}
+
+/* Keep breadcrumb / back links readable on dark banner */
+.page-head a,
+.page-header a,
+.page-hero a {
+  color: #7dd3fc;
+}
+
+.page-head a:hover,
+.page-header a:hover,
+.page-hero a:hover {
+  color: var(--accent-on-navy);
+}
+
+/* 2. Filter Buttons, Tabs & Year Selects (Events, Execom, Resources, Achievements) */
+.filters,
+.filter-bar,
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-btn,
+.tab-btn,
+.chip {
+  background: #ffffff;
+  border: 1px solid #bfd3e7;
+  color: var(--ieee-navy);
+  font-weight: 500;
+  border-radius: 999px;
+  padding: 6px 14px;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  cursor: pointer;
+}
+
+.filter-btn:hover,
+.tab-btn:hover,
+.chip:hover {
+  background: var(--band-sky);
+  border-color: var(--ieee-blue);
+}
+
+.filter-btn.active,
+.tab-btn.active,
+.chip.active {
+  background: var(--ieee-navy);
+  border-color: var(--ieee-navy);
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(0, 40, 85, 0.22);
+}
+
+/* Clean tinted dropdowns / search inputs */
+main select,
+main input[type="search"],
+main input[type="text"] {
+  background-color: #ffffff;
+  border: 1px solid #bfd3e7;
+  color: var(--ieee-navy);
+  border-radius: 6px;
+}
+
+main select:focus,
+main input[type="search"]:focus,
+main input[type="text"]:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(184, 115, 68, 0.18);
+}
+
+/* 3. Execom Cards — Subtle Top Edge & Copper Hover Ring */
+.member-card {
+  border-top: 3px solid var(--ieee-blue);
+}
+
+.member-card:hover {
+  border-top-color: var(--accent);
+}
+
+.member-card .card-media {
+  border: 3px solid var(--band-sky);
+  transition: border-color 0.2s ease;
+}
+
+.member-card:hover .card-media {
+  border-color: var(--accent-border);
+}
+
+/* 4. Dynamic Per-Chapter Banner Theme on chapter.html?id=... */
+body[data-chapter="pes"]     { --ch-accent: #00843d; --ch-dark: #00381a; --ch-mid: #006630; }
+body[data-chapter="cs"]      { --ch-accent: #d96b0b; --ch-dark: #5c2604; --ch-mid: #a84907; }
+body[data-chapter="ras"]     { --ch-accent: #981e32; --ch-dark: #450b15; --ch-mid: #7d1728; }
+body[data-chapter="wie"]     { --ch-accent: #6c2c91; --ch-dark: #2f1042; --ch-mid: #562175; }
+body[data-chapter="sight"]   { --ch-accent: #e87722; --ch-dark: #5e2704; --ch-mid: #b24e0d; }
+body[data-chapter="ias-ies"] { --ch-accent: #007377; --ch-dark: #002e30; --ch-mid: #00585c; }
+body[data-chapter="edsoc"]   { --ch-accent: #00629b; --ch-dark: #002855; --ch-mid: #00588c; }
+body[data-chapter="sensors"] { --ch-accent: #009ca6; --ch-dark: #00383d; --ch-mid: #006d75; }
+
+body[data-chapter] .page-head,
+body[data-chapter] .page-header,
+body[data-chapter] .page-hero {
+  background: linear-gradient(135deg, var(--ch-dark) 0%, var(--ch-mid) 100%);
+  border-bottom: 4px solid var(--ch-accent);
+}
+
+body[data-chapter] .section-head h2 {
+  border-left-color: var(--ch-accent);
+}
+
+/* Keep white background chapter logos visible on dark chapter banners */
+body[data-chapter] .chapter-logo-box,
+body[data-chapter] .page-head img {
+  background: rgba(255, 255, 255, 0.94);
+  padding: 10px 14px;
+  border-radius: 8px;
+}
+
+/* 5. Ensure mobile hamburger rule stays last (or keep your existing @media below this) */
+@media (max-width: 768px) {
+  .nav-toggle {
+    display: flex;
+  }
+}
+html,
+body,
+.site-header {
+  border-top: none;
+}
+
+.site-header {
+  padding-top: 0;
+  border-image: none;
+}
+
+.site-header::before {
+  content: none;
+  display: none;
+}
+/* =========================================
+   SCROLL PROGRESS BAR
+   ========================================= */
+
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 3px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+  pointer-events: none;
+  z-index: 60;
 }
