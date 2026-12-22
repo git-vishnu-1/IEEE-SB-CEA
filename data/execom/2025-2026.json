@@ -4,110 +4,130 @@
     {
       "name": "Branch Leadership",
       "members": [
-        { "name": "Dr. John George", "role": "Advisor", "email": "", "linkedin": "", "photo": "" },
-        { "name": "Prof. Raji A", "role": "Branch Counselor", "email": "", "linkedin": "", "photo": "", "featuredOnHome": true },
-        { "name": "Sidharth M", "role": "Chairperson", "email": "", "linkedin": "", "photo": "", "featuredOnHome": true }
+        { "name": "Prof. Raji A", "role": "Branch Counselor", "email": "rajia1234@gmail.com", "linkedin": "", "photo": "./assets/photos/Raji miss.jpg", "featuredOnHome": true },
+        { "name": "Sidharth M", "role": "Chairperson", "email": "sidhumpillaim56@gmail.com", "linkedin": "https://www.linkedin.com/in/sidharth-m-mvk", "photo": "./assets/photos/Sidharth M.jpg", "featuredOnHome": true }
       ]
     },
     {
       "name": "SB Core",
       "logo": "./assets/logos/IEEE SB CEA Black.png",
       "members": [
-        { "name": "Sidharth M", "role": "Chairperson", "email": "", "linkedin": "", "photo": "" },
-        { "name": "D Devika", "role": "Secretary", "email": "", "linkedin": "", "photo": "" },
-        { "name": "Arjun Santhosh", "role": "Vice Chairperson", "email": "", "linkedin": "", "photo": "", "featuredOnHome": true },
-
-        { "name": "Gokul S", "role": "Treasurer", "email": "", "linkedin": "", "photo": "" },
-        { "name": "Abel Mathew Saji", "role": "MDC", "email": "", "linkedin": "", "photo": "" },
-        { "name": "Abhin V Krishna D", "role": "Link Representative", "email": "", "linkedin": "", "photo": "" },
-        { "name": "Hiba Rahim", "role": "Joint Secretary", "email": "", "linkedin": "", "photo": "" }
+        { "name": "Sidharth M", "role": "Chairperson", "email": "sidhumpillaim56@gmail.com", "linkedin": "https://www.linkedin.com/in/sidharth-m-mvk", "photo": "./assets/photos/Sidharth M.jpg" },
+        { "name": "Arjun Santhosh", "role": "Vice Chairperson", "email": "arjunsanthoshvktm@gmail.com", "linkedin": "https://www.linkedin.com/in/arjun-santhosh-b2503328b", "photo": "./assets/photos/Arjun Santhosh_.jpg", "featuredOnHome": true },
+        { "name": "D Devika", "role": "Secretary", "email": "ddevika2006@gmail.com", "linkedin": "https://www.linkedin.com/in/d-devika-a93254352", "photo": "./assets/photos/Devika.jpg" },
+        { "name": "Gokul S", "role": "Treasurer", "email": "ieee.gokuls@gmail.com", "linkedin": "https://www.linkedin.com/in/gokuls21", "photo": "./assets/photos/Gokul S.jpg" },
+        { "name": "Hiba Rahim", "role": "Joint Secretary", "email": "hibarahim3106@gmail.com", "linkedin": "https://www.linkedin.com/in/hiba-rahim-74a9b2389", "photo": "./assets/photos/Hiba Rahim.jpg" },
+        { "name": "Abhin V Krishna D", "role": "Link Representative", "email": "abhinvijayakumar1@gmail.com", "linkedin": "https://www.linkedin.com/in/abhin-v-krishna-d-65631b378", "photo": "./assets/photos/Abhin Vijayakumar.jpg" },
+        { "name": "Abel Mathew Saji", "role": "MDC", "email": "abelsaji24@gmail.com", "linkedin": "https://www.linkedin.com/in/abel-mathew-saji-a6540832b", "photo": "./assets/photos/Abel Mathew Saji.jpg" },
+        { "name": "Parthiv Dileep", "role": "IMC Lead", "email": "parthivdileep1@gmail.com", "linkedin": "https://www.linkedin.com/in/parthiv-dileep-a28280297", "photo": "./assets/photos/Parthiv.jpg" },
+        { "name": "Sreejith V", "role": "SIGHT Chair", "email": "sreejithv@ieee.org", "linkedin": "https://www.linkedin.com/in/sreejith-v-9a4b37324", "photo": "./assets/photos/Sreejith Achu.jpg" },
+        { "name": "Adarsh J", "role": "CS Chair", "email": "adarsh895j@gmail.com", "linkedin": "https://www.linkedin.com/in/adarsh-j-03240a210/", "photo": "./assets/photos/ADARSH J.jpg" },
+        { "name": "Rinu Fathima C", "role": "WiE Chair", "email": "rinufathimac24@gmail.com", "linkedin": "https://www.linkedin.com/in/rinu-fathima-412677343", "photo": "./assets/photos/Rinu Fathima.jpg" },
+        { "name": "Adarsh Anil", "role": "PES Chair", "email": "07adarshanil@gmail.com", "linkedin": "https://www.linkedin.com/in/adarsh-anil-684b63351", "photo": "./assets/photos/adarsh.jpg" },
+        { "name": "Abhijith K Nair", "role": "RAS Chair", "email": "abhijithknair23123@gmail.com", "linkedin": "https://www.linkedin.com/in/abhijith-k-nair-076b52291", "photo": "./assets/photos/Abhijith_K_Nair.jpg" },
+        { "name": "Sreehari.S", "role": "IAS-IES Jt Chap. Chair", "email": "sreehari.s20058899@gmail.com", "linkedin": "https://www.linkedin.com/in/sreehari-s-25b46a303", "photo": "./assets/photos/IMG-20260408-WA0050 - Sreehari. S.jpg" },
+        { "name": "Nithin Samuel", "role": "EdSoc hair", "email": "nithinsamuel11@gmail.com", "linkedin": "https://www.linkedin.com/in/nithincea", "photo": "./assets/photos/Nithin samuel.jpg" },
+        { "name": "Deva Prakash", "role": "Sensors Council Chair", "email": "devaprakash.eecs1@gmail.com", "linkedin": "https://www.linkedin.com/in/deva-prakash-vinvout", "photo": "./assets/photos/DEVA PRAKASH.webp" },
+        { "name": "Deeja Lekshmi", "role": "Activity Coordinator", "email": "deejalekshmi@gmail.com", "linkedin": "https://www.linkedin.com/in/deeja-lekshmi-611655383", "photo": "./assets/photos/IMG_20250427_211741_720 - Deeja Lekshmi.webp" },
+        { "name": "Karthik Krishna U", "role": "Activity Coordinator", "email": "karthikku05@gmail.com", "linkedin": "https://www.linkedin.com/in/karthik-krishna-k-u-9578503aa", "photo": "./assets/photos/BAR08844 - Karthik krishna K U.JPG" },
+        { "name": "Sreelekshmi S", "role": "Activity Coordinator", "email": "ssreelekshmi703@gmail.com", "linkedin": "https://www.linkedin.com/in/sreelekshmi-s-83ab3b414", "photo": "./assets/photos/IMG_20260503_123419 - SREEJA SIVADASAN.jpg" }
       ]
     },
     {
       "name": "Information Management Committee (IMC)",
       "logo": "./assets/logos/IEEE SB CEA Black.png",
       "members": [
-        { "name": "Parthiv Dileep", "role": "IMC Lead", "email": "", "linkedin": "", "photo": "" },
-        { "name": "Muhammad Sahl.V", "role": "Designer", "email": "", "linkedin": "", "photo": "" },
-        { "name": "Adithyasankar S", "role": "Designer", "email": "", "linkedin": "", "photo": "" },
-        { "name": "Nandana S", "role": "Content Writer", "email": "", "linkedin": "", "photo": "" },
-        { "name": "Milan K Koshy", "role": "Content Writer", "email": "", "linkedin": "", "photo": "" },
-        { "name": "Niranjana Ratheesh", "role": "Media", "email": "", "linkedin": "", "photo": "" },
-        { "name": "Muhammed Zidan I", "role": "Media", "email": "", "linkedin": "", "photo": "" },
-        { "name": "Vishnu Manoj", "role": "Web Master", "email": "", "linkedin": "", "photo": "" },
-        { "name": "Sivaram P", "role": "Web Master", "email": "", "linkedin": "", "photo": "" }
+        { "name": "Parthiv Dileep", "role": "IMC Lead", "email": "parthivdileep1@gmail.com", "linkedin": "https://www.linkedin.com/in/parthiv-dileep-a28280297", "photo": "./assets/photos/Parthiv.jpg" },
+        { "name": "Muhammad Sahl.V", "role": "Designer", "email": "sahlmuhammad68@gmail.com", "linkedin": "https://www.linkedin.com/in/msahlv", "photo": "./assets/photos/Document from sahl-1 - Sahl Kolathur.jpg" },
+        { "name": "Adithyasankar S", "role": "Designer", "email": "adiktym@gmail.com", "linkedin": "https://www.linkedin.com/in/adithyasankar-s-923782346", "photo": "./assets/photos/3V3A0985 - Adithyasankar S.jpg" },
+        { "name": "Abhijith S Nair", "role": "Designer", "email": "abhijithsnair794@gmail.com", "linkedin": "https://www.linkedin.com/in/abhijithsnair734", "photo": "./assets/photos/file_000000000b0081f89913dbd30018c71c - Abhijith S Nair.png" },
+        { "name": "Alan Issac Sabu", "role": "Designer", "email": "alan22karol@gmail.com", "linkedin": "https://www.linkedin.com/in/alan-issac-sabu-ba0099385", "photo": "./assets/photos/IMG-20251009-WA0055 - ALAN ISSAC SABU.jpg" },
+        { "name": "Nikhitha Santhosh", "role": "Designer", "email": "nikhithasanthosh6282@gmail.com", "linkedin": "https://www.linkedin.com/in/nikhitha-santhosh-5b8171381", "photo": "./assets/photos/Photo - nikhithasanthosh.jpeg" },
+        { "name": "Govind S Kumar", "role": "Designer", "email": "govindskumar433@gmail.com", "linkedin": "https://www.linkedin.com/in/gov7vnd", "photo": "./assets/photos/IMG_20250922_113550749 (1) (1) (1) - Govind S Kumar.jpg" },
+        { "name": "Nandana S", "role": "Content Writer", "email": "neonaster007@gmail.com", "linkedin": "https://www.linkedin.com/in/nandana-s-67b356380", "photo": "./assets/photos/Nandana.png" },
+        { "name": "Milan K Koshy", "role": "Content Writer", "email": "milankkoshy@gmail.com", "linkedin": "https://www.linkedin.com/in/milan-k-koshy-91358a357", "photo": "./assets/photos/MILAN K KOSHY.jpg" },
+        { "name": "Vismaya R S", "role": "Content Writer", "email": "Vismayars007@gmail.com", "linkedin": "https://www.linkedin.com/in/vismaya-r-s-0922a8385", "photo": "./assets/photos/IMG-20260705-WA0075~2 - Vismaya.jpg" },
+        { "name": "Balkess Banusha P A", "role": "Content Writer", "email": "balkeesbanusha@gmail.com", "linkedin": "https://www.linkedin.com/in/balkees-banusha-435171381", "photo": "./assets/photos/17906678917841646273147954732831 - S Anakha.jpg" },
+        { "name": "Niranjana Ratheesh", "role": "Media", "email": "niranjanakuyyalil@gmail.com", "linkedin": "https://www.linkedin.com/in/niranjana-ratheesh-b7615a385", "photo": "./assets/photos/Niranjana_.jpg" },
+        { "name": "Muhammed Zidan I", "role": "Media", "email": "zidanzz888@gmail.com", "linkedin": "https://www.linkedin.com/in/muhammed-zidan-i-006a03373", "photo": "./assets/photos/IMG_6065_SnapseedCopy - Zidan.jpeg" },
+        { "name": "Mahir Kuzhimpattil", "role": "Video Editor", "email": "mahirhafira@gmail.com", "linkedin": "https://www.linkedin.com/in/mahir-kuzhimpattil-04a5032b9", "photo": "./assets/photos/8734f50d-c4fa-4d7a-ad78-ba8a013b0383 - Mahir Kuzhimpattil.jpeg" },
+        { "name": "Vishnu Manoj", "role": "Web Master", "email": "vishnumanoj2252@gmail.com", "linkedin": "https://www.linkedin.com/in/vishnu-manoj-52375b2a1", "photo": "./assets/photos/Vishnu Manoj.png" },
+        { "name": "Sivaram P", "role": "Web Master", "email": "sivaramp5555@gmail.com", "linkedin": "https://www.linkedin.com/in/sivaram-p-8a6666291", "photo": "./assets/photos/IMG_1263 - Sivaram P.jpeg" }
       ]
     },
     {
       "name": "SIGHT",
       "logo": "./assets/logos/chapters/SIGHT CEA.png",
       "members": [
-        { "name": "Sreejith V", "role": "Chair", "email": "", "linkedin": "", "photo": "" },
-        { "name": "Limna Reji", "role": "Vice Chair", "email": "", "linkedin": "", "photo": "" },
-        { "name": "Muhammad Yaseen S", "role": "Secretary", "email": "", "linkedin": "", "photo": "" }
+        { "name": "Sreejith V", "role": "Chair", "email": "sreejithv@ieee.org", "linkedin": "https://www.linkedin.com/in/sreejith-v-9a4b37324", "photo": "./assets/photos/Sreejith Achu.jpg" },
+        { "name": "Limna Reji", "role": "Vice Chair", "email": "limnareji15@gmail.com", "linkedin": "https://www.linkedin.com/in/limna-reji-029257352", "photo": "./assets/photos/Limna.jpg" },
+        { "name": "Muhammad Yaseen S", "role": "Secretary", "email": "muhammedyaseen.s064@gmail.com", "linkedin": "https://www.linkedin.com/in/muhammad-yaseen-shareef-79bb8736b", "photo": "./assets/photos/Muhammad Yaseen.png" }
       ]
     },
     {
       "name": "Computer Society",
       "logo": "./assets/logos/chapters/cs.png",
       "members": [
-        { "name": "Adarsh J", "role": "Chair", "email": "", "linkedin": "", "photo": "" },
-        { "name": "Varada Remesh", "role": "Women in Computer", "email": "", "linkedin": "", "photo": "" },
-        { "name": "Suryanarayan R", "role": "Vice Chair", "email": "", "linkedin": "", "photo": "" },
-        { "name": "Muhammed NS", "role": "Secretary", "email": "", "linkedin": "", "photo": "" }
+        { "name": "Adarsh J", "role": "Chair", "email": "adarsh895j@gmail.com", "linkedin": "https://www.linkedin.com/in/adarsh-j-03240a210/", "photo": "./assets/photos/ADARSH J.jpg" },
+        { "name": "Varada Remesh", "role": "Women in Computer", "email": "varadaremesh@gmail.com", "linkedin": "https://www.linkedin.com/in/varada-remesh-3373b130b", "photo": "./assets/photos/Varada Remesh.jpg" },
+        { "name": "Suryanarayan R", "role": "Vice Chair", "email": "suryanarayan3332006@gmail.com", "linkedin": "https://www.linkedin.com/in/suryanarayan-r-750853324", "photo": "./assets/photos/Suryanarayan.R.png" },
+        { "name": "Muhammed NS", "role": "Secretary", "email": "muhammednsofficial01@gmail.com", "linkedin": "https://www.linkedin.com/in/muhammed-ns", "photo": "./assets/photos/Muhammed N S.png" }
       ]
     },
     {
       "name": "Women in Engineering",
       "logo": "./assets/logos/chapters/wie.png",
       "members": [
-        { "name": "Rinu Fathima C", "role": "Chair", "email": "", "linkedin": "", "photo": "" },
-        { "name": "Silpa PM", "role": "Vice Chair", "email": "", "linkedin": "", "photo": "" },
-        { "name": "Sanusha Udayan", "role": "Secretary", "email": "", "linkedin": "", "photo": "" }
+        { "name": "Rinu Fathima C", "role": "Chair", "email": "rinufathimac24@gmail.com", "linkedin": "https://www.linkedin.com/in/rinu-fathima-412677343", "photo": "./assets/photos/Rinu Fathima.jpg" },
+        { "name": "Silpa PM", "role": "Vice Chair", "email": "silpapm.2007@gmail.com", "linkedin": "https://www.linkedin.com/in/silpapm", "photo": "./assets/photos/Silpa PM.jpg" },
+        { "name": "Sanusha Udayan", "role": "Secretary", "email": "sanushaudayan777@gmail.com", "linkedin": "https://www.linkedin.com/in/sanusha-udayan-81680a3ab", "photo": "./assets/photos/SANUSHA UDAYAN.jpg" },
+        { "name": "Hyfa Binth", "role": "Event Coordinator", "email": "hyfathaikkatt@gmail.com", "linkedin": "https://www.linkedin.com/in/hyfabinth", "photo": "./assets/photos/mypic (1) - Hyfa Binth.png" }
       ]
     },
     {
       "name": "Power & Energy Society",
       "logo": "./assets/logos/chapters/pes.png",
       "members": [
-        { "name": "Adarsh Anil", "role": "Chair", "email": "", "linkedin": "", "photo": "" },
-        { "name": "Arjun H", "role": "Vice Chair", "email": "", "linkedin": "", "photo": "" },
-        { "name": "Siva Hari.S", "role": "Secretary", "email": "", "linkedin": "", "photo": "" }
+        { "name": "Adarsh Anil", "role": "Chair", "email": "07adarshanil@gmail.com", "linkedin": "https://www.linkedin.com/in/adarsh-anil-684b63351", "photo": "./assets/photos/adarsh.jpg" },
+        { "name": "Arjun H", "role": "Vice Chair", "email": "2005harjun@gmail.com", "linkedin": "https://www.linkedin.com/in/arjun-h-504b61351", "photo": "./assets/photos/Arjun H.jpg" },
+        { "name": "Siva Hari.S", "role": "Secretary", "email": "sivahari26407@gmail.com", "linkedin": "https://www.linkedin.com/in/sivahari26704", "photo": "./assets/photos/Siva.jpg" },
+        { "name": "Safa Fathima S", "role": "Women In Power", "email": "safafathimashaji@gmail.com", "linkedin": "https://www.linkedin.com/in/safa-fathima-5563633a3", "photo": "./assets/photos/Document from Safa fathima - Safa Fathima.jpg" }
       ]
     },
     {
       "name": "Robotics and Automation Society",
       "logo": "./assets/logos/chapters/ras.png",
       "members": [
-        { "name": "Abhijith K Nair", "role": "Chair", "email": "", "linkedin": "", "photo": "" },
-        { "name": "Indheevara V", "role": "Vice Chair", "email": "", "linkedin": "", "photo": "" },
-        { "name": "Jeffin John Titus 3", "role": "Secretary", "email": "", "linkedin": "", "photo": "" }
+        { "name": "Abhijith K Nair", "role": "Chair", "email": "abhijithknair23123@gmail.com", "linkedin": "https://www.linkedin.com/in/abhijith-k-nair-076b52291", "photo": "./assets/photos/Abhijith_K_Nair.jpg" },
+        { "name": "Indheevara V", "role": "Vice Chair", "email": "indheevaranairv@gmail.com", "linkedin": "https://www.linkedin.com/in/indheevara-v-43717033b", "photo": "./assets/photos/Indheevara V.jpeg" },
+        { "name": "Jeffin John Titus 3", "role": "Secretary", "email": "jeffinjohntitus123@gmail.com", "linkedin": "https://www.linkedin.com/in/jeffin-john-titus-318a34369", "photo": "./assets/photos/JEFFIN.jpg" }
       ]
     },
     {
       "name": "IAS-IES Joint Chapter",
       "logo": "./assets/logos/chapters/ies.png",
       "members": [
-        { "name": "Sreehari.S", "role": "Chair", "email": "", "linkedin": "", "photo": "" },
-        { "name": "Sooryajith Krishnan G", "role": "Vice Chair", "email": "", "linkedin": "", "photo": "" },
-        { "name": "Muhammad Harsh K C", "role": "Secretary", "email": "", "linkedin": "", "photo": "" }
+        { "name": "Sreehari.S", "role": "Chair", "email": "sreehari.s20058899@gmail.com", "linkedin": "https://www.linkedin.com/in/sreehari-s-25b46a303", "photo": "./assets/photos/IMG-20260408-WA0050 - Sreehari. S.jpg" },
+        { "name": "Sooryajith Krishnan G", "role": "Vice Chair", "email": "sooryajithkrishnan@gmail.com", "linkedin": "https://www.linkedin.com/in/sooryajith-krishnan-649b8433b", "photo": "./assets/photos/Sooryajith Krishnan.jpg" },
+        { "name": "Muhammad Harsh K C", "role": "Secretary", "email": "mhdharsh823@gmail.com", "linkedin": "https://www.linkedin.com/in/muhammad-harsh-k-c-aa49a5389", "photo": "./assets/photos/MUHAMMAD HARSH KC.jpg" }
       ]
     },
     {
       "name": "Education Society",
       "logo": "./assets/logos/chapters/EdSoc .png",
       "members": [
-        { "name": "Nithin Samuel", "role": "Chair", "email": "", "linkedin": "", "photo": "" },
-        { "name": "Riya Shaji", "role": "Secretary", "email": "", "linkedin": "", "photo": "" }
+        { "name": "Nithin Samuel", "role": "Chair", "email": "nithinsamuel11@gmail.com", "linkedin": "https://www.linkedin.com/in/nithincea", "photo": "./assets/photos/Nithin samuel.jpg" },
+        { "name": "Riya Shaji", "role": "Secretary", "email": "riyashaji764@gmail.com", "linkedin": "https://www.linkedin.com/in/riya-shaji-53016b381", "photo": "./assets/photos/Riya Shaji.png" },
+        { "name": "Muhammed Shan P", "role": "Event Coordinator", "email": "shxn06@gmail.com", "linkedin": "https://www.linkedin.com/in/muhammed-shan-80b742389", "photo": "./assets/photos/img. shan - SHAN.png" }
       ]
     },
     {
       "name": "Sensors Council",
       "logo": "./assets/logos/chapters/sensors council.png",
       "members": [
-        { "name": "Deva Prakash", "role": "Chair", "email": "", "linkedin": "", "photo": "" },
-        { "name": "Nikhil Suresh", "role": "Vice Chair", "email": "", "linkedin": "", "photo": "" },
-        { "name": "Akhil S Krishna", "role": "Secretary", "email": "", "linkedin": "", "photo": "" }
+        { "name": "Deva Prakash", "role": "Chair", "email": "devaprakash.eecs1@gmail.com", "linkedin": "https://www.linkedin.com/in/deva-prakash-vinvout", "photo": "./assets/photos/DEVA PRAKASH.webp" },
+        { "name": "Akhil S Krishna", "role": "Secretary", "email": "akhilskrishna503@gmail.com", "linkedin": "https://www.linkedin.com/in/akhil-s-krishna-153335250", "photo": "./assets/photos/AKHIL S KRISHNA.jpeg" },
+        { "name": "Sruthishna D S", "role": "Event Coordinator", "email": "sruthishnads@gmail.com", "linkedin": "https://www.linkedin.com/in/sruthishna-d-a186b5332", "photo": "./assets/photos/resize-177876219317902477021000076612 - SRUTHISHNA D S.jpg" }
       ]
     }
   ]

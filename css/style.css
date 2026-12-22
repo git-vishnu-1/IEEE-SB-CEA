@@ -1141,3 +1141,26 @@ select,
     display: flex;
   }
 }
+.card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.card-media {
+  width: 100%;
+  aspect-ratio: 4 / 5; /* use 1 / 1 for square cards */
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+#execom-grid .card-media,
+#home-leadership .card-media {
+  aspect-ratio: 4 / 5;
+}
