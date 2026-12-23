@@ -1,63 +1,36 @@
 # IEEE SB CEA Website
 
-The official website for the IEEE Student Branch at the College of Engineering Adoor (IEEE SB CEA).
+React/Vite implementation of the IEEE Student Branch College of Engineering Adoor website.
 
-The site presents branch information, executive committee members, events, achievements, technical societies, and a responsive light/dark interface. It is built with plain HTML, CSS, and JavaScript, with page content loaded from JSON files.
+## Run locally
 
-## Features
-
-- Responsive layout for desktop and mobile
-- Light and dark themes
-- Executive committee listings grouped by position and chapter
-- Event filtering by term and society
-- Achievement filtering by term
-- Branch and chapter logo assets
-- Scroll progress, reveal animations, counters, and page transitions
-- JSON-based content management
-
-## Pages
-
-| Page                | Description                                                       |
-| ------------------- | ----------------------------------------------------------------- |
-| `index.html`        | Branch overview, recent events, chapters, and featured leadership |
-| `execom.html`       | Executive committee members by term and group                     |
-| `events.html`       | Events with term and society filters                              |
-| `achievements.html` | Awards and achievements by term                                   |
-
-## Technology
-
-- HTML5
-- CSS3
-- Vanilla JavaScript
-- JSON
-- Google Fonts
-
-## Project Structure
-
-```text
-.
-├── index.html
-├── execom.html
-├── events.html
-├── achievements.html
-├── css/
-│   └── style.css
-├── js/
-│   └── main.js
-├── data/
-│   ├── events.json
-│   ├── achievements.json
-│   └── execom/
-│       ├── index.json
-│       └── 2025-2026.json
-└── assets/
-    └── logos/
+```bash
+npm install
+npm run dev
 ```
 
-## Contributing
+Create a production build with:
 
-1. Fork the repository.
-2. Create a branch for your change.
-3. Update the relevant HTML, CSS, JavaScript, JSON, or assets.
-4. Start a local server and verify the affected pages.
-5. Open a pull request with a clear summary and screenshots when the UI changes.
+```bash
+npm run build
+npm run preview
+```
+
+## API configuration
+
+By default, the React application uses the example JSON files in `public/data`. To use the maintenance API, set `VITE_API_BASE_URL` to the API base URL and restart Vite:
+
+```bash
+VITE_API_BASE_URL=https://api.example.com/v1 npm run dev
+```
+
+The contract is documented in `openapi.yaml`.
+
+## Structure
+
+- `src/components` — shared application layout and UI states
+- `src/pages` — routed public pages
+- `src/services/api.js` — API access and local JSON fallback
+- `src/styles` — modular global, layout, component, and page CSS
+- `public/assets` — site images and logos
+- `public/data` — example content used until an API is configured

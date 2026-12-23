@@ -1,0 +1,85 @@
+[
+  {
+    "id": "ai-workshop-2026",
+    "title": "Hands-On AI & ML Workshop",
+    "date": "2026-02-14",
+    "term": "2025-2026",
+    "society": "CS",
+    "venue": "Seminar Hall, CEA",
+    "image": "./assets/events/ai-workshop-cover.jpg",
+    "summary": "A one-day practical session introducing students to neural networks and model deployment.",
+    "description": [
+      "The IEEE Computer Society SBC CEA organized a one-day hands-on workshop on Artificial Intelligence and Machine Learning for undergraduate students.",
+      "Participants built and evaluated their first classification models using Python and scikit-learn, followed by a Q&A on real-world deployment workflows."
+    ],
+    "gallery": [
+      "./assets/events/ai-workshop-1.jpg",
+      "./assets/events/ai-workshop-2.jpg"
+    ],
+    "highlight": true
+  },
+  {
+    "id": "robotics-build-day-2026",
+    "title": "Robotics Build Day",
+    "date": "2026-03-08",
+    "term": "2025-2026",
+    "society": "RAS",
+    "venue": "Robotics Lab, CEA",
+    "image": "./assets/logos/chapters/RAS.png",
+    "summary": "A collaborative build session covering sensors, actuators, embedded control, and autonomous movement.",
+    "description": [
+      "IEEE RAS SBC CEA hosted a hands-on robotics build day for teams exploring practical automation.",
+      "Students assembled and tested small autonomous platforms and presented their control approaches."
+    ],
+    "gallery": [],
+    "highlight": true
+  },
+  {
+    "id": "power-energy-talk-2026",
+    "title": "Smart Grids & Renewable Futures",
+    "date": "2026-03-21",
+    "term": "2025-2026",
+    "society": "PES",
+    "venue": "Main Seminar Hall, CEA",
+    "image": "./assets/logos/chapters/PES.png",
+    "summary": "An industry-focused session on smart-grid operations, distributed energy, and sustainable power systems.",
+    "description": [
+      "IEEE PES SBC CEA brought students into a discussion on the technologies shaping modern power networks.",
+      "The talk covered renewable integration, grid resilience, storage, and engineering career paths."
+    ],
+    "gallery": [],
+    "highlight": true
+  },
+  {
+    "id": "wie-leadership-summit-2026",
+    "title": "Women in Engineering Leadership Summit",
+    "date": "2026-04-11",
+    "term": "2025-2026",
+    "society": "WIE",
+    "venue": "Auditorium, CEA",
+    "image": "./assets/logos/chapters/WIE.png",
+    "summary": "A student and faculty summit celebrating leadership, mentorship, and opportunities in engineering.",
+    "description": [
+      "IEEE WIE SBC CEA organized conversations and workshops focused on mentorship and inclusive leadership.",
+      "Participants explored confidence-building, career planning, and community-supported growth."
+    ],
+    "gallery": [],
+    "highlight": true
+  },
+  {
+    "id": "sight-community-tech-2026",
+    "title": "Technology for Community Impact",
+    "date": "2026-04-25",
+    "term": "2025-2026",
+    "society": "SIGHT",
+    "venue": "Innovation Lab, CEA",
+    "image": "./assets/logos/chapters/SIGHT CEA.png",
+    "summary": "A design sprint for humanitarian technology ideas addressing local community needs.",
+    "description": [
+      "IEEE SIGHT SBC CEA facilitated an ideation and design sprint around practical community challenges.",
+      "Student teams presented accessible technology concepts and implementation roadmaps."
+    ],
+    "gallery": [],
+    "highlight": true
+  }
+]

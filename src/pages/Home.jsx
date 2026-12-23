@@ -1,0 +1,398 @@
+import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { api } from '../services/api';
+import { useApi } from '../hooks/useApi';
+import { Loading, ErrorState } from '../components/ContentState';
+import ThemedLogo from '../components/ThemedLogo';
+
+function useReveal(ref) {
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    if (!ref.current) return undefined;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setVisible(true);
+        observer.disconnect();
+      }
+    }, { threshold: 0.22 });
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  });
+  return visible;
+}
+
+function CountUp({ target, suffix = '', start = 0, active = false }) {
+  const ref = useRef(null);
+  const [value, setValue] = useState(start);
+  useEffect(() => {
+    if (!active) return undefined;
+    const duration = 900;
+    const began = performance.now();
+    let frame;
+    const tick = (now) => {
+      const progress = Math.min((now - began) / duration, 1);
+      setValue(Math.round(start + (target - start) * (1 - Math.pow(1 - progress, 3))));
+      if (progress < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [active, target, start]);
+  return <strong ref={ref}>{value}{suffix}</strong>;
+}
+
+function TypeTitle({ text, active = false }) {
+  const [shown, setShown] = useState('');
+  const ref = useRef(null);
+  useEffect(() => {
+    if (!active) return undefined;
+    setShown('');
+    let index = 0;
+    const timer = setInterval(() => {
+      index += 1;
+      setShown(text.slice(0, index));
+      if (index >= text.length) clearInterval(timer);
+    }, 32);
+    return () => clearInterval(timer);
+  }, [active, text]);
+  return <h3 ref={ref}>{shown}<span className="type-caret" aria-hidden="true" /></h3>;
+}
+
+function YearTicker() {
+  const [year, setYear] = useState(2026);
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      let current = 2026;
+      const interval = setInterval(() => {
+        current -= 1;
+        setYear(current);
+        if (current <= 2000) clearInterval(interval);
+      }, 28);
+      return () => clearInterval(interval);
+    }, 850);
+    return () => clearTimeout(timer);
+  }, []);
+  return <div className="year-ticker" aria-label={`Established ${year}`}>{year}</div>;
+}
+
+function HighlightsWheel({ events }) {
+  const sectionRef = useRef(null);
+  const [offset, setOffset] = useState(0);
+  useEffect(() => {
+    const section = sectionRef.current;
+    const update = () => {
+      if (!section) return;
+      const rect = section.getBoundingClientRect();
+      const usable = Math.max(section.offsetHeight - window.innerHeight, 1);
+      const progress = Math.min(1, Math.max(0, -rect.top / usable));
+      setOffset(progress);
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, []);
+  const highlightEvents = (events || []).filter((event) => event.highlight);
+  const maxIndex = Math.max(0, highlightEvents.length - 3);
+  const start = Math.min(maxIndex, offset * maxIndex);
+  const visible = highlightEvents;
+  const trackOffset = `translate3d(calc(${start * -33.333}% - ${start * 12}px), 0, 0)`;
+
+  return (
+    <section className="highlights-wheel" ref={sectionRef}>
+      <div className="highlights-sticky">
+        <div className="container">
+          <div className="section-head">
+            <h2>Highlights</h2>
+            <Link to="/achievements" className="mono">All achievements →</Link>
+          </div>
+          <div className="wheel-meta mono">Scroll to explore · {String(Math.floor(start) + 1).padStart(2, '0')}—{String(Math.min(highlightEvents.length, Math.floor(start) + 3)).padStart(2, '0')}</div>
+          <div className="highlights-viewport">
+            <div className="highlights-track" style={{ transform: trackOffset }}>
+              {visible.map((event) => (
+                <Link className="card event-card-link" to={`/events/${event.id}`} key={event.id}>
+                  <div className="card-media">{event.image && <img src={event.image} alt={event.title} />}</div>
+                  <div className="card-body">
+                    <div className="card-meta"><span>{event.society}</span><span>{event.date}</span></div>
+                    <h3 className="card-title">{event.title}</h3>
+                    <p className="card-desc">{event.summary}</p>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function AboutReveal() {
+  const sectionRef = useRef(null);
+  const identityRef = useRef(null);
+  const copyRef = useRef(null);
+  const [progress, setProgress] = useState(0);
+  // Adjust this to move the fully zoomed-out identity cards left/right.
+  const identityFinalOffsetVw = -18;
+  // Adjust these to control when the details begin and how long scrolling stays locked.
+  const detailsStartProgress = 0.99;
+  const detailsLockDurationMs = 2200;
+  const detailsActive = progress >= detailsStartProgress;
+  useEffect(() => {
+    const section = sectionRef.current;
+    const update = () => {
+      if (!section) return;
+      const rect = section.getBoundingClientRect();
+      const usable = Math.max(section.offsetHeight - window.innerHeight, 1);
+      setProgress(Math.min(1, Math.max(0, -rect.top / usable)));
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (identityRef.current) {
+      const scale = 1.12 - progress * 0.34;
+      identityRef.current.style.transform = `translate(-50%, -50%) translateX(${progress * identityFinalOffsetVw}vw) scale(${scale})`;
+    }
+    if (copyRef.current) {
+      const copyProgress = progress >= detailsStartProgress ? 1 : 0;
+      copyRef.current.style.opacity = String(copyProgress);
+      copyRef.current.style.transform = `translateY(-50%) translateX(${copyProgress ? 0 : 55}px)`;
+    }
+  }, [progress, identityFinalOffsetVw, detailsStartProgress]);
+
+  useEffect(() => {
+    if (!detailsActive) return undefined;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const timer = window.setTimeout(() => {
+      document.body.style.overflow = previousOverflow;
+    }, detailsLockDurationMs);
+    return () => {
+      window.clearTimeout(timer);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [detailsActive, detailsLockDurationMs]);
+
+  return (
+    <section className="about-reveal" ref={sectionRef}>
+      <div className="about-reveal-sticky">
+        <div className="container">
+          <div className="section-head"><h2>About the Branch</h2></div>
+          <div className="about-reveal-stage">
+            <div className="about-main" ref={copyRef}>
+              <span className="mono">IEEE SB CEA</span>
+              <span className={`about-accent ${detailsActive ? 'is-active' : ''}`} aria-hidden="true" />
+              <TypeTitle text="25+ years of chapter activity" active={detailsActive} />
+              <p className={detailsActive ? 'is-active' : ''}>Formed on 29 February 2000, IEEE Student Branch College of Engineering Adoor started with 25 members and grew into one of the oldest active student branches in IEEE Region 10.</p>
+              <div className="stat-row">
+                <div><CountUp target={300} suffix="+" active={detailsActive}/><span className="mono">Members</span></div>
+                <div><CountUp target={8} active={detailsActive}/><span className="mono">Chapters</span></div>
+                <div><CountUp target={1} suffix="st" active={detailsActive}/><span className="mono">In Pathanamthitta</span></div>
+              </div>
+            </div>
+            <div className="about-identity-row" ref={identityRef}>
+              <figure className="identity-cell is-photo">
+                <span className="identity-label mono">Host Institution</span>
+                <div className="identity-photo-wrap"><img src="/assets/college.jpeg" alt="College of Engineering Adoor campus" /></div>
+                <figcaption>College of Engineering Adoor</figcaption>
+              </figure>
+              <figure className="identity-cell">
+                <span className="identity-label mono">Student Branch</span>
+                <div className="identity-logo-wrap">
+                  <picture className="cea-theme-logo"><img src="/assets/logos/IEEE SB CEA Black.png" alt="IEEE Student Branch College of Engineering Adoor" className="cea-logo cea-logo-light" /></picture>
+                  <picture className="cea-theme-logo cea-theme-logo-dark"><img src="/assets/logos/IEEE SB CEA WHITE.png" alt="" className="cea-logo cea-logo-dark" /></picture>
+                </div>
+                <figcaption>Est. 2000 · Pathanamthitta</figcaption>
+              </figure>
+              <figure className="identity-cell">
+                <span className="identity-label mono">Parent Organization</span>
+                <div className="identity-logo-wrap"><ThemedLogo source="/assets/logos/IEEE Black.png" alt="IEEE" /></div>
+                <figcaption>IEEE Kerala Section · Asia-Pacific</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ScrollLeadership({ term }) {
+  const leaders = useApi(() => api.execomTerm(term));
+  const sectionRef = useRef(null);
+  const [progress, setProgress] = useState(0);
+  const [revealed, setRevealed] = useState(false);
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return undefined;
+    const observer = new IntersectionObserver(([entry]) => {
+      setRevealed(entry.isIntersecting);
+    }, { threshold: 0.55 });
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, [leaders.data]);
+  useEffect(() => {
+    const section = sectionRef.current;
+    const update = () => {
+      if (!section) return;
+      const rect = section.getBoundingClientRect();
+      const usable = Math.max(section.offsetHeight - window.innerHeight, 1);
+      setProgress(Math.min(1, Math.max(0, -rect.top / usable)));
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, [leaders.data]);
+  const rolePriority = (member) => {
+    const role = (member.role || '').toLowerCase();
+    if (role.includes('counselor')) return 0;
+    if (role.includes('chairperson') && !role.includes('vice')) return 1;
+    if (role.includes('vice')) return 2;
+    return 3;
+  };
+  const featured = (leaders.data?.groups?.flatMap((group) => group.members).filter((member) => member.featuredOnHome) || [])
+    .sort((a, b) => rolePriority(a) - rolePriority(b));
+  if (!featured.length) return <Loading />;
+  const cardState = (index) => {
+    const amount = revealed ? 1 : 0;
+    return {
+      opacity: amount,
+      transform: `translate3d(${amount ? 0 : -90}px, ${amount ? 0 : 24}px, 0) scale(${amount ? 1 : 0.94})`,
+      transitionDelay: `${index * 90}ms`,
+    };
+  };
+  return (
+    <section className="leaders-scroll" ref={sectionRef}>
+      <div className="leaders-scroll-sticky">
+        <div className="container">
+          <div className="section-head"><h2>Branch Leadership</h2></div>
+          <div className="featured-leaders">
+            {featured.slice(0, 3).map((member, index) => (
+              <article className="card" key={member.name} style={cardState(index)}>
+                <div className="card-media square">{member.photo && <img src={member.photo} alt={member.name} />}</div>
+                <div className="card-body"><div className="card-meta"><span>{member.role}</span></div><h3 className="card-title">{member.name}</h3></div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ScrollChapters({ chapters }) {
+  const sectionRef = useRef(null);
+  const [progress, setProgress] = useState(0);
+  const [revealed, setRevealed] = useState(false);
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return undefined;
+    const observer = new IntersectionObserver(([entry]) => {
+      setRevealed(entry.isIntersecting);
+    }, { threshold: 0.55 });
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, [chapters]);
+  useEffect(() => {
+    const section = sectionRef.current;
+    const update = () => {
+      if (!section) return;
+      const rect = section.getBoundingClientRect();
+      const usable = Math.max(section.offsetHeight - window.innerHeight, 1);
+      setProgress(Math.min(1, Math.max(0, -rect.top / usable)));
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, [chapters]);
+  const chapterState = (index) => {
+    const amount = revealed ? 1 : 0;
+    return {
+      opacity: amount,
+      transform: `translate3d(${amount ? 0 : -70}px, ${amount ? 0 : 28}px, 0) scale(${amount ? 1 : 0.92})`,
+      transitionDelay: `${index * 110}ms`,
+    };
+  };
+  return (
+    <section className="chapters-scroll" ref={sectionRef}>
+      <div className="chapters-scroll-sticky">
+        <div className="container">
+          <div className="section-head"><h2>Chapters</h2></div>
+          <div className="chapters-grid">
+            {chapters.map((chapter, index) => (
+              <Link to={`/chapters/${chapter.id}`} className="chapter-card" key={chapter.id} style={chapterState(index)}>
+                <div className="chapter-logo-box"><ThemedLogo source={chapter.logo} alt={chapter.name} /></div>
+                <span className="mono">{chapter.id}</span>
+                <h4>{chapter.name}</h4>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default function Home() {
+  const events = useApi(api.events);
+  const chapters = useApi(api.chapters);
+  const execomIndex = useApi(api.execomIndex);
+  const heroRef = useRef(null);
+  const term = execomIndex.data?.current;
+
+  useEffect(() => {
+    const update = () => {
+      if (heroRef.current) heroRef.current.style.setProperty('--hero-parallax', `${Math.min(window.scrollY * 0.18, 90)}px`);
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
+  }, []);
+
+  return (
+    <>
+      <section className="hero" ref={heroRef}>
+        <div className="container hero-grid">
+          <div className="hero-copy">
+            <span className="mono hero-eyebrow">College of Engineering Adoor • IEEE Kerala Section • IEEE Asia-Pacific</span>
+            <h1>Student-led engineering, talks, and workshops since <YearTicker />.</h1>
+            <p>The first IEEE Student Branch established in Pathanamthitta district. Active technical societies covering power, computing, robotics, and education.</p>
+            <div className="hero-actions">
+              <Link to="/events" className="btn btn-primary">View Events</Link>
+              <Link to="/execom" className="btn">Execom</Link>
+            </div>
+          </div>
+          <div className="hero-visual">
+            <picture className="cea-theme-logo"><img src="/assets/logos/IEEE SB CEA Black.png" alt="IEEE SB CEA Logo" className="cea-logo cea-logo-light" /></picture>
+            <picture className="cea-theme-logo cea-theme-logo-dark"><img src="/assets/logos/IEEE SB CEA WHITE.png" alt="" className="cea-logo cea-logo-dark" /></picture>
+          </div>
+        </div>
+      </section>
+
+      {events.loading ? <section><div className="container"><Loading /></div></section> : events.error ? <section><div className="container"><ErrorState error={events.error} /></div></section> : <HighlightsWheel events={events.data} />}
+
+      <AboutReveal />
+
+      {term && <ScrollLeadership term={term} />}
+
+      {chapters.loading ? <section><div className="container"><Loading /></div></section> : chapters.error ? <section><div className="container"><ErrorState error={chapters.error} /></div></section> : <ScrollChapters chapters={chapters.data || []} />}
+    </>
+  );
+}
