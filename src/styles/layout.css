@@ -1,0 +1,30 @@
+.site-header { border-top: 3px solid var(--ieee-blue); border-bottom: 1px solid var(--border-dark); background: var(--bg); position: sticky; top: 0; z-index: 20; }
+.header-inner { height: 72px; display: flex; align-items: center; justify-content: space-between; }
+.brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-mono); color: var(--ieee-blue); font-size: 10px; }
+.brand-logo { width: 52px; height: 52px; object-fit: contain; }
+.nav-links { display: flex; gap: 24px; align-items: center; font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .05em; }
+.nav-links a { padding: 8px 0; border-bottom: 2px solid transparent; }
+.nav-links a.active { color: var(--ieee-blue); border-bottom-color: var(--ieee-blue); }
+.header-actions { display: flex; align-items: center; gap: 18px; }
+.theme-toggle { width: 36px; height: 36px; border: 1px solid var(--border-dark); background: var(--bg); color: var(--ink); cursor: pointer; font-size: 18px; line-height: 1; }
+.nav-toggle { display: none; border: 0; background: transparent; width: 36px; }
+.nav-toggle span { display: block; height: 2px; background: var(--ink); margin: 5px 0; }
+.site-footer { background: #111; color: #fff; padding: 56px 0 24px; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; }
+.site-footer h4 { margin-top: 0; }
+.site-footer p, .site-footer li { color: #bbb; }
+.site-footer ul { list-style: none; padding: 0; }
+.footer-email { margin-top: 8px; }
+.footer-bottom { border-top: 1px solid #444; margin-top: 40px; padding-top: 20px; display: flex; justify-content: space-between; color: #aaa; font-family: var(--font-mono); font-size: 10px; }
+
+@media (max-width: 760px) {
+  .container { width: min(100% - 32px, 1180px); }
+  .header-inner { height: 64px; }
+  .nav-toggle { display: block; }
+  .nav-links { display: none; position: absolute; left: 0; right: 0; top: 67px; background: var(--bg); border-bottom: 1px solid var(--border-dark); padding: 20px 16px; flex-direction: column; align-items: flex-start; }
+  .nav-links.open { display: flex; }
+  .header-actions { margin-left: auto; }
+  .theme-toggle { margin-left: 8px; }
+  .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+  .footer-bottom { flex-direction: column; gap: 8px; }
+}
