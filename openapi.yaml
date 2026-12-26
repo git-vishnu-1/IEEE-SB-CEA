@@ -1,0 +1,1015 @@
+openapi: 3.0.3
+info:
+  title: IEEE SB CEA Website Maintenance API
+  version: 1.0.0
+  description: |
+    API contract for the IEEE SB CEA website and its web-maintenance team.
+
+    Public `GET` operations provide the read models used by the website frontend.
+    Mutating operations are maintenance-only and require a maintenance-team bearer
+    token. This API is not intended for regular member or public account workflows.
+
+servers:
+  - url: https://{host}/v1
+    variables:
+      host:
+        default: api.ieeesbcea.com
+        description: API hostname; replace for local or staging environments.
+
+tags:
+  - name: Public Content
+    description: Read-only content for the public website.
+  - name: Homepage
+  - name: Chapters
+  - name: Events
+  - name: Achievements
+  - name: ExeCom
+  - name: Resources
+  - name: Media
+
+security: []
+
+paths:
+  /public/site:
+    get:
+      tags: [Public Content]
+      summary: Get public site configuration and homepage content
+      operationId: getPublicSite
+      responses:
+        "200":
+          description: Public site content
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PublicSite"
+
+  /public/events:
+    get:
+      tags: [Public Content]
+      summary: List published events
+      operationId: listPublicEvents
+      parameters:
+        - $ref: "#/components/parameters/Term"
+        - $ref: "#/components/parameters/Society"
+      responses:
+        "200":
+          description: Published events
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Event"
+
+  /public/events/{eventId}:
+    get:
+      tags: [Public Content]
+      summary: Get an event
+      operationId: getPublicEvent
+      parameters:
+        - $ref: "#/components/parameters/EventId"
+      responses:
+        "200":
+          description: Event
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Event"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  /public/achievements:
+    get:
+      tags: [Public Content]
+      summary: List published achievements
+      operationId: listPublicAchievements
+      parameters:
+        - $ref: "#/components/parameters/Term"
+      responses:
+        "200":
+          description: Published achievements
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Achievement"
+
+  /public/execom/{termId}:
+    get:
+      tags: [Public Content]
+      summary: Get a public ExeCom term
+      operationId: getPublicExecomTerm
+      parameters:
+        - $ref: "#/components/parameters/TermId"
+      responses:
+        "200":
+          description: ExeCom term
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ExecomTerm"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  /public/execom:
+    get:
+      tags: [Public Content]
+      summary: List ExeCom terms
+      operationId: listPublicExecomTerms
+      responses:
+        "200":
+          description: ExeCom terms
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ExecomIndex"
+
+  /public/chapters:
+    get:
+      tags: [Public Content]
+      summary: List chapters
+      operationId: listPublicChapters
+      responses:
+        "200":
+          description: Chapters
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Chapter"
+
+  /public/resources:
+    get:
+      tags: [Public Content]
+      summary: Get public resources
+      operationId: getPublicResources
+      responses:
+        "200":
+          description: Magazines and speakers
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Resources"
+
+  /admin/homepage:
+    get:
+      tags: [Homepage]
+      summary: Get homepage content for editing
+      operationId: getHomepage
+      security:
+        - maintenanceAuth: []
+      responses:
+        "200":
+          description: Homepage content
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HomepageContent"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+    put:
+      tags: [Homepage]
+      summary: Replace homepage content
+      operationId: replaceHomepage
+      security:
+        - maintenanceAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/HomepageContent"
+      responses:
+        "200":
+          description: Updated homepage content
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HomepageContent"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+
+  /admin/site-config:
+    get:
+      tags: [Homepage]
+      summary: Get editable site-wide configuration
+      operationId: getSiteConfig
+      security:
+        - maintenanceAuth: []
+      responses:
+        "200":
+          description: Site configuration
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SiteConfig"
+    patch:
+      tags: [Homepage]
+      summary: Update site-wide configuration
+      operationId: patchSiteConfig
+      security:
+        - maintenanceAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SiteConfigPatch"
+      responses:
+        "200":
+          description: Updated site configuration
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SiteConfig"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+
+  /admin/events:
+    get:
+      tags: [Events]
+      summary: List events for maintenance
+      operationId: adminListEvents
+      security:
+        - maintenanceAuth: []
+      parameters:
+        - $ref: "#/components/parameters/Term"
+        - $ref: "#/components/parameters/Society"
+        - name: published
+          in: query
+          schema:
+            type: boolean
+      responses:
+        "200":
+          description: Events
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Event"
+    post:
+      tags: [Events]
+      summary: Create an event
+      operationId: createEvent
+      security:
+        - maintenanceAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EventInput"
+      responses:
+        "201":
+          description: Event created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Event"
+        "409":
+          $ref: "#/components/responses/Conflict"
+
+  /admin/events/{eventId}:
+    parameters:
+      - $ref: "#/components/parameters/EventId"
+    get:
+      tags: [Events]
+      summary: Get an event for editing
+      operationId: adminGetEvent
+      security:
+        - maintenanceAuth: []
+      responses:
+        "200":
+          description: Event
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Event"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    put:
+      tags: [Events]
+      summary: Replace an event
+      operationId: replaceEvent
+      security:
+        - maintenanceAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EventInput"
+      responses:
+        "200":
+          description: Event updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Event"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    delete:
+      tags: [Events]
+      summary: Delete an event
+      operationId: deleteEvent
+      security:
+        - maintenanceAuth: []
+      responses:
+        "204":
+          description: Event deleted
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  /admin/achievements:
+    get:
+      tags: [Achievements]
+      summary: List achievements for maintenance
+      operationId: adminListAchievements
+      security:
+        - maintenanceAuth: []
+      parameters:
+        - $ref: "#/components/parameters/Term"
+      responses:
+        "200":
+          description: Achievements
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Achievement"
+    post:
+      tags: [Achievements]
+      summary: Create an achievement
+      operationId: createAchievement
+      security:
+        - maintenanceAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AchievementInput"
+      responses:
+        "201":
+          description: Achievement created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Achievement"
+
+  /admin/achievements/{achievementId}:
+    parameters:
+      - $ref: "#/components/parameters/AchievementId"
+    put:
+      tags: [Achievements]
+      summary: Replace an achievement
+      operationId: replaceAchievement
+      security:
+        - maintenanceAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AchievementInput"
+      responses:
+        "200":
+          description: Achievement updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Achievement"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    delete:
+      tags: [Achievements]
+      summary: Delete an achievement
+      operationId: deleteAchievement
+      security:
+        - maintenanceAuth: []
+      responses:
+        "204":
+          description: Achievement deleted
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  /admin/execom/terms:
+    get:
+      tags: [ExeCom]
+      summary: List ExeCom terms for maintenance
+      operationId: adminListExecomTerms
+      security:
+        - maintenanceAuth: []
+      responses:
+        "200":
+          description: ExeCom terms
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ExecomIndex"
+    post:
+      tags: [ExeCom]
+      summary: Create an ExeCom term
+      operationId: createExecomTerm
+      security:
+        - maintenanceAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ExecomTermInput"
+      responses:
+        "201":
+          description: ExeCom term created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ExecomTerm"
+
+  /admin/execom/terms/{termId}:
+    parameters:
+      - $ref: "#/components/parameters/TermId"
+    get:
+      tags: [ExeCom]
+      summary: Get an ExeCom term for editing
+      operationId: adminGetExecomTerm
+      security:
+        - maintenanceAuth: []
+      responses:
+        "200":
+          description: ExeCom term
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ExecomTerm"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    put:
+      tags: [ExeCom]
+      summary: Replace an ExeCom term, including groups and members
+      description: Use this operation to add, update, reorder, or remove ExeCom groups and members.
+      operationId: replaceExecomTerm
+      security:
+        - maintenanceAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ExecomTermInput"
+      responses:
+        "200":
+          description: ExeCom term updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ExecomTerm"
+    delete:
+      tags: [ExeCom]
+      summary: Delete an ExeCom term
+      operationId: deleteExecomTerm
+      security:
+        - maintenanceAuth: []
+      responses:
+        "204":
+          description: ExeCom term deleted
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  /admin/chapters:
+    get:
+      tags: [Chapters]
+      summary: List chapters for maintenance
+      operationId: adminListChapters
+      security:
+        - maintenanceAuth: []
+      responses:
+        "200":
+          description: Chapters
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Chapter"
+    post:
+      tags: [Chapters]
+      summary: Create a chapter
+      operationId: createChapter
+      security:
+        - maintenanceAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChapterInput"
+      responses:
+        "201":
+          description: Chapter created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Chapter"
+
+  /admin/chapters/{chapterId}:
+    parameters:
+      - $ref: "#/components/parameters/ChapterId"
+    put:
+      tags: [Chapters]
+      summary: Replace a chapter
+      operationId: replaceChapter
+      security:
+        - maintenanceAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChapterInput"
+      responses:
+        "200":
+          description: Chapter updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Chapter"
+    delete:
+      tags: [Chapters]
+      summary: Delete a chapter
+      operationId: deleteChapter
+      security:
+        - maintenanceAuth: []
+      responses:
+        "204":
+          description: Chapter deleted
+
+  /admin/resources:
+    get:
+      tags: [Resources]
+      summary: Get resources for editing
+      operationId: getResources
+      security:
+        - maintenanceAuth: []
+      responses:
+        "200":
+          description: Resources
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Resources"
+    put:
+      tags: [Resources]
+      summary: Replace magazines and speakers
+      operationId: replaceResources
+      security:
+        - maintenanceAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Resources"
+      responses:
+        "200":
+          description: Resources updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Resources"
+
+  /admin/media:
+    post:
+      tags: [Media]
+      summary: Upload an image or document
+      operationId: uploadMedia
+      security:
+        - maintenanceAuth: []
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file]
+              properties:
+                file:
+                  type: string
+                  format: binary
+                folder:
+                  type: string
+                  enum: [events, achievements, execom, chapters, resources, homepage]
+            encoding:
+              file:
+                contentType: image/jpeg, image/png, image/webp, application/pdf
+      responses:
+        "201":
+          description: Uploaded media
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MediaUpload"
+
+  /admin/media/{mediaId}:
+    delete:
+      tags: [Media]
+      summary: Delete uploaded media
+      operationId: deleteMedia
+      security:
+        - maintenanceAuth: []
+      parameters:
+        - name: mediaId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "204":
+          description: Media deleted
+
+components:
+  securitySchemes:
+    maintenanceAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Maintenance-team identity token. Issued only through the team's authentication process.
+
+  parameters:
+    Term:
+      name: term
+      in: query
+      description: Academic term, for example 2025-2026.
+      schema:
+        type: string
+    Society:
+      name: society
+      in: query
+      description: Chapter/society identifier.
+      schema:
+        type: string
+    TermId:
+      name: termId
+      in: path
+      required: true
+      schema:
+        type: string
+        pattern: ^[0-9]{4}-[0-9]{4}$
+    EventId:
+      name: eventId
+      in: path
+      required: true
+      schema:
+        type: string
+    AchievementId:
+      name: achievementId
+      in: path
+      required: true
+      schema:
+        type: string
+    ChapterId:
+      name: chapterId
+      in: path
+      required: true
+      schema:
+        type: string
+
+  responses:
+    Unauthorized:
+      description: Missing or invalid maintenance token
+    Forbidden:
+      description: Token is valid but lacks maintenance permission
+    NotFound:
+      description: Resource not found
+    Conflict:
+      description: Resource already exists
+
+  schemas:
+    PublicSite:
+      type: object
+      required: [homepage, config]
+      properties:
+        homepage:
+          $ref: "#/components/schemas/HomepageContent"
+        config:
+          $ref: "#/components/schemas/SiteConfig"
+
+    HomepageContent:
+      type: object
+      required: [hero, about]
+      properties:
+        hero:
+          type: object
+          required: [eyebrow, title, description, primaryAction, secondaryAction]
+          properties:
+            eyebrow:
+              type: string
+            title:
+              type: string
+            description:
+              type: string
+            primaryAction:
+              $ref: "#/components/schemas/Action"
+            secondaryAction:
+              $ref: "#/components/schemas/Action"
+        about:
+          type: object
+          required: [eyebrow, title, description]
+          properties:
+            eyebrow:
+              type: string
+            title:
+              type: string
+            description:
+              type: string
+            statistics:
+              type: array
+              items:
+                type: object
+                required: [value, label]
+                properties:
+                  value:
+                    type: string
+                  label:
+                    type: string
+        highlights:
+          type: array
+          items:
+            type: object
+            properties:
+              title:
+                type: string
+              image:
+                type: string
+              link:
+                type: string
+
+    Action:
+      type: object
+      required: [label, href]
+      properties:
+        label:
+          type: string
+        href:
+          type: string
+
+    SiteConfig:
+      type: object
+      required: [archiveUrl, email, address]
+      properties:
+        archiveUrl:
+          type: string
+          format: uri
+        email:
+          type: string
+          format: email
+        address:
+          type: string
+
+    SiteConfigPatch:
+      type: object
+      properties:
+        archiveUrl:
+          type: string
+          format: uri
+        email:
+          type: string
+          format: email
+        address:
+          type: string
+
+    EventInput:
+      type: object
+      required: [id, title, date, term, society, summary, description]
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        date:
+          type: string
+          format: date
+        term:
+          type: string
+          example: 2025-2026
+        society:
+          type: string
+        venue:
+          type: string
+        image:
+          type: string
+        summary:
+          type: string
+        description:
+          type: array
+          items:
+            type: string
+        gallery:
+          type: array
+          items:
+            type: string
+        highlight:
+          type: boolean
+          default: false
+        published:
+          type: boolean
+          default: true
+
+    Event:
+      allOf:
+        - $ref: "#/components/schemas/EventInput"
+
+    AchievementInput:
+      type: object
+      required: [title, term, date, category, description]
+      properties:
+        title:
+          type: string
+        term:
+          type: string
+        date:
+          type: string
+        category:
+          type: string
+        description:
+          type: string
+        image:
+          type: string
+        published:
+          type: boolean
+          default: true
+
+    Achievement:
+      allOf:
+        - type: object
+          required: [id]
+          properties:
+            id:
+              type: string
+        - $ref: "#/components/schemas/AchievementInput"
+
+    ExecomIndex:
+      type: object
+      required: [current, terms]
+      properties:
+        current:
+          type: string
+        terms:
+          type: array
+          items:
+            type: object
+            required: [id, label]
+            properties:
+              id:
+                type: string
+              label:
+                type: string
+
+    ExecomTermInput:
+      type: object
+      required: [term, groups]
+      properties:
+        term:
+          type: string
+          pattern: ^[0-9]{4}-[0-9]{4}$
+        groups:
+          type: array
+          items:
+            $ref: "#/components/schemas/ExecomGroup"
+
+    ExecomTerm:
+      allOf:
+        - type: object
+          required: [id]
+          properties:
+            id:
+              type: string
+        - $ref: "#/components/schemas/ExecomTermInput"
+
+    ExecomGroup:
+      type: object
+      required: [name, members]
+      properties:
+        name:
+          type: string
+        logo:
+          type: string
+        members:
+          type: array
+          items:
+            $ref: "#/components/schemas/ExecomMember"
+
+    ExecomMember:
+      type: object
+      required: [name, role]
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        role:
+          type: string
+        email:
+          type: string
+          format: email
+        linkedin:
+          type: string
+          format: uri
+        photo:
+          type: string
+        featuredOnHome:
+          type: boolean
+          default: false
+
+    ChapterInput:
+      type: object
+      required: [id, name, description]
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        logo:
+          type: string
+        description:
+          type: string
+
+    Chapter:
+      allOf:
+        - $ref: "#/components/schemas/ChapterInput"
+
+    Resources:
+      type: object
+      required: [magazines, speakers]
+      properties:
+        magazines:
+          type: array
+          items:
+            $ref: "#/components/schemas/Magazine"
+        speakers:
+          type: array
+          items:
+            $ref: "#/components/schemas/Speaker"
+
+    Magazine:
+      type: object
+      required: [title, date, summary, url]
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        date:
+          type: string
+          format: date
+        cover:
+          type: string
+        summary:
+          type: string
+        url:
+          type: string
+          format: uri
+
+    Speaker:
+      type: object
+      required: [name, role, topic, date]
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        role:
+          type: string
+        topic:
+          type: string
+        date:
+          type: string
+          format: date
+        photo:
+          type: string
+        linkedin:
+          type: string
+          format: uri
+
+    MediaUpload:
+      type: object
+      required: [id, url, contentType]
+      properties:
+        id:
+          type: string
+        url:
+          type: string
+          format: uri
+        contentType:
+          type: string

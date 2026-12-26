@@ -1,0 +1,32 @@
+{
+  "name": "ieee-sb-cea",
+  "version": "1.0.0",
+  "description": "The official website for the IEEE Student Branch at the College of Engineering Adoor (IEEE SB CEA).",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sivaram-p/IEEE-SB-CEA.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/sivaram-p/IEEE-SB-CEA/issues"
+  },
+  "homepage": "https://github.com/sivaram-p/IEEE-SB-CEA#readme",
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.4.0",
+    "vite": "^8.4.5"
+  }
+}

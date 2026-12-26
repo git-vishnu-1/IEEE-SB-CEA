@@ -1,0 +1,143 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+:root {
+  --bg: #fff;
+  --surface: #f2f6fa;
+  --ink: #111;
+  --muted: #525860;
+  --border: #d4dce4;
+  --border-dark: #111;
+  --ieee-blue: #00629b;
+  --ieee-blue-dark: #004770;
+  --accent-amber: #c27803;
+  --accent-amber-bg: #fdf6e9;
+  --accent-teal: #0f766e;
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  color-scheme: light;
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--ink);
+}
+
+:root[data-theme='dark'] {
+  --bg: #000;
+  --surface: #0a0a0a;
+  --ink: #f3f4f6;
+  --muted: #b8c0cc;
+  --border: #303030;
+  --border-dark: #777;
+  --ieee-blue: #72b9dc;
+  --ieee-blue-dark: #a8d8ef;
+  --accent-amber-bg: #1d170c;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-snap-type: y proximity; }
+body { margin: 0; background: var(--bg); color: var(--ink); }
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  clip-path: circle(0px at var(--theme-spread-x, 96vw) var(--theme-spread-y, 28px));
+  animation: themeCircleSpread 720ms cubic-bezier(.2,.72,.2,1) forwards;
+}
+
+@keyframes themeCircleSpread {
+  to { clip-path: circle(var(--theme-spread-radius, 150vmax) at var(--theme-spread-x, 96vw) var(--theme-spread-y, 28px)); }
+}
+
+@supports not (view-transition-name: root) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation: none; }
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button, select { font: inherit; }
+.container { width: min(1180px, calc(100% - 48px)); margin-inline: auto; }
+.mono { font-family: var(--font-mono); color: var(--muted); font-size: 11px; letter-spacing: .07em; text-transform: uppercase; }
+section { padding: 56px 0; }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; border-bottom: 2px solid var(--border-dark); margin-bottom: 28px; padding-bottom: 12px; }
+.section-head h1, .section-head h2 { margin: 0; }
+
+:root[data-theme='dark'] .site-header,
+:root[data-theme='dark'] .nav-links,
+:root[data-theme='dark'] .card,
+:root[data-theme='dark'] .btn,
+:root[data-theme='dark'] .filters select,
+:root[data-theme='dark'] .identity-cell,
+:root[data-theme='dark'] .chapter-card {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+:root[data-theme='dark'] .hero,
+:root[data-theme='dark'] .card-media,
+:root[data-theme='dark'] .chapter-card:hover {
+  background: var(--surface);
+}
+
+:root[data-theme='dark'] .nav-toggle span {
+  background: var(--ink);
+}
+
+:root[data-theme='dark'] .btn-primary {
+  color: #000;
+  background: #72b9dc;
+  border-color: #72b9dc;
+}
+
+:root[data-theme='dark'] .btn:not(.btn-primary),
+:root[data-theme='dark'] .theme-toggle {
+  background: #000;
+  color: #fff;
+  border-color: #777;
+}
+
+:root[data-theme='dark'] .cea-logo-light,
+:root[data-theme='dark'] .cea-theme-logo:not(.cea-theme-logo-dark) {
+  display: none;
+}
+
+:root[data-theme='light'] .cea-logo-dark,
+:root[data-theme='light'] .cea-theme-logo-dark,
+:root:not([data-theme]) .cea-logo-dark,
+:root:not([data-theme]) .cea-theme-logo-dark {
+  display: none;
+}
+
+.cea-theme-logo-dark {
+  display: none;
+}
+
+:root[data-theme='dark'] .cea-theme-logo-dark {
+  display: block;
+}
+
+.themed-logo { display: inline-grid; }
+.themed-logo img { grid-area: 1 / 1; }
+.themed-logo-dark { display: none; }
+:root[data-theme='dark'] .themed-logo-light { display: none; }
+:root[data-theme='dark'] .themed-logo-dark { display: block; }
+
+:root[data-theme='dark'] .brand-logo cea-logo-dark-picture,
+:root[data-theme='dark'] .cea-logo-dark-picture {
+  display: block;
+}
+
+.brand-logo.cea-logo-dark-picture,
+.cea-logo-dark-picture {
+  display: none;
+}
+
+:root[data-theme='dark'] .brand-logo.cea-logo-dark-picture {
+  display: block;
+}
+
+:root[data-theme='dark'] .brand > picture.brand-logo:not(.cea-logo-dark-picture) {
+  display: none;
+}
