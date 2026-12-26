@@ -11,10 +11,10 @@ export default function Footer() {
           <div>
             <h4>Pages</h4>
             <ul>
-              <li><a href="/">Home</a></li>
-              <li><a href="/execom">Execom</a></li>
-              <li><a href="/events">Events</a></li>
-              <li><a href="/achievements">Achievements</a></li>
+              <li><Link to="/">Home</Link></li>
+              <li><Link to="/execom">Execom</Link></li>
+              <li><Link to="/events">Events</Link></li>
+              <li><Link to="/achievements">Achievements</Link></li>
             </ul>
           </div>
           <div>
