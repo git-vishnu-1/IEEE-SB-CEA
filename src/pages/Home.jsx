@@ -77,6 +77,13 @@ function YearTicker() {
 function HighlightsWheel({ events }) {
   const sectionRef = useRef(null);
   const [offset, setOffset] = useState(0);
+  const [isMobile, setIsMobile] = useState(() => window.matchMedia('(max-width: 760px)').matches);
+  useEffect(() => {
+    const media = window.matchMedia('(max-width: 760px)');
+    const update = () => setIsMobile(media.matches);
+    media.addEventListener('change', update);
+    return () => media.removeEventListener('change', update);
+  }, []);
   useEffect(() => {
     const section = sectionRef.current;
     const update = () => {
@@ -95,10 +102,14 @@ function HighlightsWheel({ events }) {
     };
   }, []);
   const highlightEvents = (events || []).filter((event) => event.highlight);
-  const maxIndex = Math.max(0, highlightEvents.length - 3);
+  const maxIndex = isMobile
+    ? Math.max(0, highlightEvents.length - 1)
+    : Math.max(0, highlightEvents.length - 3);
   const start = Math.min(maxIndex, offset * maxIndex);
   const visible = highlightEvents;
-  const trackOffset = `translate3d(calc(${start * -33.333}% - ${start * 12}px), 0, 0)`;
+  const trackOffset = isMobile
+    ? `translate3d(calc(${start * -86}% - ${start * 16}px), 0, 0)`
+    : `translate3d(calc(${start * -33.333}% - ${start * 12}px), 0, 0)`;
 
   return (
     <section className="highlights-wheel" ref={sectionRef}>
@@ -108,7 +119,7 @@ function HighlightsWheel({ events }) {
             <h2>Highlights</h2>
             <Link to="/achievements" className="mono">All achievements →</Link>
           </div>
-          <div className="wheel-meta mono">Scroll to explore · {String(Math.floor(start) + 1).padStart(2, '0')}—{String(Math.min(highlightEvents.length, Math.floor(start) + 3)).padStart(2, '0')}</div>
+          <div className="wheel-meta mono">Scroll to explore · {String(Math.floor(start) + 1).padStart(2, '0')}—{String(Math.min(highlightEvents.length, Math.floor(start) + (isMobile ? 1 : 3))).padStart(2, '0')}</div>
           <div className="highlights-viewport">
             <div className="highlights-track" style={{ transform: trackOffset }}>
               {visible.map((event) => (
@@ -137,7 +148,8 @@ function AboutReveal() {
   // Adjust this to move the fully zoomed-out identity cards left/right.
   const identityFinalOffsetVw = -18;
   // Adjust these to control when the details begin and how long scrolling stays locked.
-  const detailsStartProgress = 0.99;
+  const isMobile = window.matchMedia('(max-width: 760px)').matches;
+  const detailsStartProgress = isMobile ? 0.42 : 0.99;
   const detailsLockDurationMs = 2200;
   const detailsActive = progress >= detailsStartProgress;
   useEffect(() => {
@@ -158,18 +170,31 @@ function AboutReveal() {
   }, []);
 
   useEffect(() => {
+    const isMobile = window.matchMedia('(max-width: 760px)').matches;
     if (identityRef.current) {
-      const scale = 1.12 - progress * 0.34;
-      identityRef.current.style.transform = `translate(-50%, -50%) translateX(${progress * identityFinalOffsetVw}vw) scale(${scale})`;
+      if (isMobile) {
+        const scale = 0.9 + progress * 0.1;
+        identityRef.current.style.transform = `translate(-50%, 0) scale(${scale})`;
+      } else {
+        const scale = 1.12 - progress * 0.34;
+        identityRef.current.style.transform = `translate(-50%, -50%) translateX(${progress * identityFinalOffsetVw}vw) scale(${scale})`;
+      }
     }
     if (copyRef.current) {
-      const copyProgress = progress >= detailsStartProgress ? 1 : 0;
-      copyRef.current.style.opacity = String(copyProgress);
-      copyRef.current.style.transform = `translateY(-50%) translateX(${copyProgress ? 0 : 55}px)`;
+      if (isMobile) {
+        const copyProgress = Math.min(1, Math.max(0, (progress - 0.42) / 0.43));
+        copyRef.current.style.opacity = String(copyProgress);
+        copyRef.current.style.transform = `translateY(${18 * (1 - copyProgress)}px)`;
+      } else {
+        const copyProgress = progress >= detailsStartProgress ? 1 : 0;
+        copyRef.current.style.opacity = String(copyProgress);
+        copyRef.current.style.transform = `translateY(-50%) translateX(${copyProgress ? 0 : 55}px)`;
+      }
     }
   }, [progress, identityFinalOffsetVw, detailsStartProgress]);
 
   useEffect(() => {
+    if (window.matchMedia('(max-width: 760px)').matches) return undefined;
     if (!detailsActive) return undefined;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
