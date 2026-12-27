@@ -12,7 +12,7 @@ export default function Achievements() {
   return (
     <section>
       <div className="container">
-        <div className="section-head"><h1>Achievements</h1></div>
+        <StaggerReveal className="section-heading-reveal"><div className="section-head"><h1>Achievements</h1></div></StaggerReveal>
         <div className="filters">
           <label>Term
             <select value={term} onChange={(event) => setTerm(event.target.value)}>

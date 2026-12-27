@@ -13,7 +13,7 @@ function TermContent({ term }) {
     (termData.data?.groups || []).map((group) => (
       <div className="execom-group" key={group.name}>
         <h2 className="group-heading">{group.logo && <ThemedLogo source={group.logo} alt="" className="group-logo" />}<span>{group.name}</span></h2>
-        <StaggerReveal className="grid-4">
+        <StaggerReveal className="grid-4 execom-members">
           {group.members.map((member) => (
             <article className="card" key={`${group.name}-${member.name}`}>
               <div className="card-media execom-thumbnail">{member.photo ? <img src={member.photo} alt={member.name} /> : <span>NO PHOTO</span>}</div>
@@ -44,7 +44,7 @@ export default function Execom() {
   return (
     <section>
       <div className="container">
-        <div className="section-head"><h1>Executive Committee</h1></div>
+        <StaggerReveal className="section-heading-reveal"><div className="section-head"><h1>Executive Committee</h1></div></StaggerReveal>
         {index.loading ? <Loading /> : index.error ? <ErrorState error={index.error} /> : (
           <>
             <div className="filters">

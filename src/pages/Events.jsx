@@ -24,7 +24,7 @@ export default function Events() {
   return (
     <section>
       <div className="container">
-        <div className="section-head"><h1>Events</h1></div>
+        <StaggerReveal className="section-heading-reveal"><div className="section-head"><h1>Events</h1></div></StaggerReveal>
         <div className="filters">
           <label>Term
             <select value={term} onChange={(event) => setTerm(event.target.value)}>
@@ -43,7 +43,7 @@ export default function Events() {
           <StaggerReveal className="grid-3">
             {filtered.map((event) => (
               <Link to={`/events/${event.id}`} className="card event-card-link" key={event.id}>
-                <div className="card-media">{event.image ? <img src={event.image} alt={event.title} /> : <span>NO IMAGE</span>}</div>
+                <div className="card-media event-card-media">{event.image ? <img src={event.image} alt={event.title} /> : <span>NO IMAGE</span>}</div>
                 <div className="card-body">
                   <div className="card-meta"><span>{event.society || 'IEEE SB'}</span><span>{event.date}</span></div>
                   <h3 className="card-title">{event.title}</h3>

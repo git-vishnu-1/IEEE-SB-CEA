@@ -14,6 +14,8 @@
   --accent-teal: #0f766e;
   --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --motion-ease: cubic-bezier(.22, .61, .36, 1);
+  --motion-ease-emphasis: cubic-bezier(.2, .75, .25, 1);
   color-scheme: light;
   font-family: var(--font-sans);
   background: var(--bg);
@@ -34,7 +36,7 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-snap-type: y proximity; }
+html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--bg); color: var(--ink); }
 ::view-transition-old(root),
 ::view-transition-new(root) {
@@ -58,6 +60,9 @@ body { margin: 0; background: var(--bg); color: var(--ink); }
 img { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
 button, select { font: inherit; }
+a, button, select { -webkit-tap-highlight-color: transparent; }
+a { transition: color 240ms var(--motion-ease), background-color 240ms var(--motion-ease), border-color 240ms var(--motion-ease); }
+button, select { transition: color 240ms var(--motion-ease), background-color 240ms var(--motion-ease), border-color 240ms var(--motion-ease), box-shadow 240ms var(--motion-ease), transform 240ms var(--motion-ease); }
 .container { width: min(1180px, calc(100% - 48px)); margin-inline: auto; }
 .mono { font-family: var(--font-mono); color: var(--muted); font-size: 11px; letter-spacing: .07em; text-transform: uppercase; }
 section { padding: 56px 0; }
