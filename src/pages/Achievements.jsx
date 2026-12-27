@@ -22,7 +22,7 @@ export default function Achievements() {
           </label>
         </div>
         {loading ? <Loading /> : error ? <ErrorState error={error} /> : (
-          <StaggerReveal className="grid-3">
+          <StaggerReveal className="grid-3" scrollMotion>
             {filtered.map((item) => (
               <article className="card" key={`${item.title}-${item.term}`}>
                 {item.image ? <div className="card-media"><img src={item.image} alt={item.title} /></div> : <div className="card-media">NO PHOTO</div>}

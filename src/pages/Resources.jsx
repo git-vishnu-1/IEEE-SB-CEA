@@ -12,7 +12,7 @@ export default function Resources() {
         {loading ? <Loading /> : error ? <ErrorState error={error} /> : (
           <>
             <StaggerReveal className="section-heading-reveal resources-section-heading"><h2>Weekly Magazines</h2></StaggerReveal>
-            <StaggerReveal className="grid-3 resources-grid resources-magazines">
+            <StaggerReveal className="grid-3 resources-grid resources-magazines" scrollMotion>
               {(data?.magazines || []).map((magazine) => (
                 <article className="card resource-card magazine-card" key={magazine.title}>
                   <div className="card-media resources-card-media">{magazine.cover ? <img src={magazine.cover} alt={magazine.title} /> : <span>NO COVER</span>}</div>
@@ -21,7 +21,7 @@ export default function Resources() {
               ))}
             </StaggerReveal>
             <StaggerReveal className="section-heading-reveal resources-section-heading resources-heading"><h2>Our Speakers</h2></StaggerReveal>
-            <StaggerReveal className="grid-3 resources-grid resources-speakers">
+            <StaggerReveal className="grid-3 resources-grid resources-speakers" scrollMotion>
               {(data?.speakers || []).map((speaker) => (
                 <article className="card resource-card speaker-card" key={speaker.name}>
                   <div className="card-media square resources-card-media">{speaker.photo ? <img src={speaker.photo} alt={speaker.name} /> : <span>NO PHOTO</span>}</div>

@@ -386,7 +386,7 @@ export default function Home() {
       if (frame) return;
       frame = window.requestAnimationFrame(() => {
         frame = 0;
-        const scrollOffset = motionPreference.matches ? 0 : Math.min(window.scrollY * 0.18, 90);
+        const scrollOffset = motionPreference.matches ? 0 : Math.min(window.scrollY * 0.3, 120);
         heroRef.current?.style.setProperty('--hero-parallax', `${scrollOffset}px`);
       });
     };

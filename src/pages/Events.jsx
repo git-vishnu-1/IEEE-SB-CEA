@@ -40,7 +40,7 @@ export default function Events() {
           </label>
         </div>
         {loading ? <Loading /> : error ? <ErrorState error={error} /> : (
-          <StaggerReveal className="grid-3">
+          <StaggerReveal className="grid-3" scrollMotion>
             {filtered.map((event) => (
               <Link to={`/events/${event.id}`} className="card event-card-link" key={event.id}>
                 <div className="card-media event-card-media">{event.image ? <img src={event.image} alt={event.title} /> : <span>NO IMAGE</span>}</div>
