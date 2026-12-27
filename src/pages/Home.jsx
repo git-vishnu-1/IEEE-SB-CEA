@@ -407,7 +407,7 @@ export default function Home() {
         <div className="container hero-grid">
           <div className="hero-copy">
             <span className="mono hero-eyebrow">College of Engineering Adoor • IEEE Kerala Section • IEEE Asia-Pacific</span>
-            <h1>Student-led engineering, talks, and workshops since <YearTicker />.</h1>
+            <h1>Student-led engineering, talks, and workshops since <YearTicker/></h1>
             <p>The first IEEE Student Branch established in Pathanamthitta district. Active technical societies covering power, computing, robotics, and education.</p>
             <div className="hero-actions">
               <Link to="/events" className="btn btn-primary">View Events</Link>
