@@ -91,7 +91,7 @@
 .autoplay-toggle { min-width: 72px; font-size: 10px; text-transform: uppercase; }
 .highlights-viewport { position: relative; width: 100%; min-width: 0; overflow-x: auto; overflow-y: hidden; overscroll-behavior-inline: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .highlights-viewport::-webkit-scrollbar { display: none; }
-.highlights-track { display: flex; gap: 16px; width: 100%; min-width: 0; }
+.highlights-track { display: flex; gap: 16px; width: 100%; min-width: 0; padding-block: 4px; }
 .highlights-track .event-card-link { flex: 0 0 calc((100% - 32px) / 3); min-width: 0; scroll-snap-align: start; animation: none; }
 
 .about-reveal { height: 150vh; padding: 0; }
@@ -236,7 +236,7 @@
 }
 
 @media (hover: hover) {
-  .chapter-card:hover { transform: translateY(-3px); box-shadow: 3px 3px 0 var(--border-dark); }
+  .chapter-card:hover { transform: translateY(-3px); box-shadow: 3px 3px 0 var(--ieee-blue); }
   .resources-grid .resource-card:hover .card-title { color: var(--ieee-blue); }
 }
 

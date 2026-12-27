@@ -24,7 +24,7 @@
 .error-state { color: #b42318; }
 
 @media (hover: hover) {
-  .card:hover { transform: translateY(-3px); box-shadow: 3px 3px 0 var(--border-dark); }
+  .card:hover { transform: translateY(-3px); box-shadow: 3px 3px 0 var(--ieee-blue); }
   .card-media img { transition: transform 700ms var(--motion-ease); }
   .card:hover .card-media img { transform: scale(1.035); }
   .card-links a { transition: color 240ms var(--motion-ease); }
