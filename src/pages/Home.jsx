@@ -380,12 +380,24 @@ export default function Home() {
   const term = execomIndex.data?.current;
 
   useEffect(() => {
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let frame = 0;
     const update = () => {
-      if (heroRef.current) heroRef.current.style.setProperty('--hero-parallax', `${Math.min(window.scrollY * 0.18, 90)}px`);
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        const scrollOffset = motionPreference.matches ? 0 : Math.min(window.scrollY * 0.18, 90);
+        heroRef.current?.style.setProperty('--hero-parallax', `${scrollOffset}px`);
+      });
     };
     update();
     window.addEventListener('scroll', update, { passive: true });
-    return () => window.removeEventListener('scroll', update);
+    motionPreference.addEventListener('change', update);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', update);
+      motionPreference.removeEventListener('change', update);
+    };
   }, []);
 
   return (
