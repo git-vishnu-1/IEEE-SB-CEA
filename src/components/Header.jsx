@@ -49,7 +49,7 @@ export default function Header() {
       <div className="container header-inner">
         <NavLink to="/" className="brand" onClick={close}>
           <picture className="brand-logo">
-            <source media="(prefers-color-scheme: dark)" srcSet="/assets/logos/IEEE SB CEA WHITE.png" />
+            <source media="(prefers-color-scheme: dark)" srcSet="/assets/logos/IEEE%20SB%20CEA%20WHITE.png" />
             <img src="/assets/logos/IEEE SB CEA Black.png" alt="IEEE SB CEA" className="cea-logo cea-logo-light" />
           </picture>
           <picture className="brand-logo cea-logo-dark-picture">
