@@ -357,7 +357,7 @@ function ScrollChapters({ chapters }) {
       <div className="chapters-scroll-sticky">
         <div className="container">
           <StaggerReveal className="section-heading-reveal"><div className="section-head"><h2>Chapters</h2></div></StaggerReveal>
-          <StaggerReveal className="chapters-grid">
+          <StaggerReveal className="chapters-grid" repeatOnScroll>
             {chapters.map((chapter) => (
               <Link to={`/chapters/${chapter.id}`} className="chapter-card" key={chapter.id}>
                 <div className="chapter-logo-box"><ThemedLogo source={chapter.logo} alt={chapter.name} /></div>

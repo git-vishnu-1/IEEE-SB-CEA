@@ -1,6 +1,6 @@
 import { Children, isValidElement, useEffect, useRef, useState } from 'react';
 
-export default function StaggerReveal({ children, className = '', as = 'div', scrollMotion = false }) {
+export default function StaggerReveal({ children, className = '', as = 'div', scrollMotion = false, repeatOnScroll = false }) {
   const ref = useRef(null);
   const [visible, setVisible] = useState(false);
   const Tag = as;
@@ -9,7 +9,9 @@ export default function StaggerReveal({ children, className = '', as = 'div', sc
     const element = ref.current;
     if (!element) return undefined;
     const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
+      if (repeatOnScroll) {
+        setVisible(entry.isIntersecting);
+      } else if (entry.isIntersecting) {
         setVisible(true);
         observer.disconnect();
       }
@@ -18,7 +20,7 @@ export default function StaggerReveal({ children, className = '', as = 'div', sc
     return () => {
       observer.disconnect();
     };
-  }, []);
+  }, [repeatOnScroll]);
 
   useEffect(() => {
     const element = ref.current;

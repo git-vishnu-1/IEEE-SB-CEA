@@ -113,7 +113,7 @@
 
 .leaders-scroll, .chapters-scroll { min-height: 0; padding: 56px 0; }
 .leaders-scroll-sticky, .chapters-scroll-sticky { position: static; min-height: 0; display: block; }
-.featured-leaders { grid-template-columns: repeat(3, minmax(0, 1fr)); justify-content: start; }
+.featured-leaders { grid-template-columns: repeat(3, minmax(0, 280px)); justify-content: none; }
 .chapters-scroll .chapters-grid { will-change: transform; }
 
 
